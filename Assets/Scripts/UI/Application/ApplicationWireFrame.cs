@@ -2,13 +2,9 @@ using System;
 using DG.Tweening;
 using UnityEngine;
 
-/// <summary>
-/// Win95/98 의 창 열기/닫기 연출: 점선 사각형이 시작 위치(아이콘/작업표시줄 버튼)에서
-/// 창 크기까지 몇 단계로 '끊겨서' 커진다. 모든 값은 정수 픽셀에 스냅된다.
-/// </summary>
-public class DesktopWireFrame : MonoBehaviour
+public class ApplicationWireFrame : MonoBehaviour
 {
-    public static DesktopWireFrame Instance { get; private set; }
+    public static ApplicationWireFrame Instance { get; private set; }
 
     /// <summary>다음 창이 열릴 때 와이어프레임이 출발할 위치. 아이콘/작업표시줄 버튼이 클릭 시 설정한다.</summary>
     public static RectTransform NextOrigin;

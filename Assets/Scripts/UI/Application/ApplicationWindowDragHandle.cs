@@ -4,10 +4,10 @@ using UnityEngine.EventSystems;
 /// <summary>
 /// 타이틀바에 붙여 창을 드래그로 옮긴다. 위치는 항상 정수 픽셀로 스냅된다.
 /// </summary>
-public class DesktopWindowDragHandle : MonoBehaviour, IBeginDragHandler, IDragHandler, IPointerDownHandler
+public class ApplicationWindowDragHandle : MonoBehaviour, IBeginDragHandler, IDragHandler, IPointerDownHandler
 {
     [SerializeField] private RectTransform window;
-    [SerializeField] private DesktopWindow DesktopWindow;
+    [SerializeField] private ApplicationWindow DesktopWindow;
 
     private Canvas rootCanvas;
     private Vector2 rawPosition;

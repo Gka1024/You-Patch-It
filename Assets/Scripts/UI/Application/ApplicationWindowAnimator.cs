@@ -11,7 +11,7 @@ using UnityEngine.UI;
 ///  Popup      : 즉시 표시 + 짧게 흔들리며 타이틀바가 깜빡인다. (오류/확인 팝업)
 /// </summary>
 [DisallowMultipleComponent]
-public class DesktopWindowAnimator : MonoBehaviour
+public class ApplicationWindowAnimator : MonoBehaviour
 {
     public enum Mode { Wireframe, RevealOnly, Popup }
 
@@ -69,8 +69,8 @@ public class DesktopWindowAnimator : MonoBehaviour
         tween?.Kill();
         tween = null;
 
-        if (wireframePlaying && DesktopWireFrame.Instance != null)
-            DesktopWireFrame.Instance.Stop(false);
+        if (wireframePlaying && ApplicationWireFrame.Instance != null)
+            ApplicationWireFrame.Instance.Stop(false);
 
         wireframePlaying = false;
 
@@ -95,7 +95,7 @@ public class DesktopWindowAnimator : MonoBehaviour
 
     private void PlayWireframe()
     {
-        DesktopWireFrame fx = DesktopWireFrame.Instance;
+        ApplicationWireFrame fx = ApplicationWireFrame.Instance;
 
         if (fx == null)
         {
@@ -113,8 +113,8 @@ public class DesktopWindowAnimator : MonoBehaviour
             RectTransform target = wireframeTarget != null ? wireframeTarget : rect;
             Rect to = WorldRect(target);
 
-            RectTransform originRect = DesktopWireFrame.NextOrigin;
-            DesktopWireFrame.NextOrigin = null;
+            RectTransform originRect = ApplicationWireFrame.NextOrigin;
+            ApplicationWireFrame.NextOrigin = null;
 
             Rect from = originRect != null
                 ? WorldRect(originRect)

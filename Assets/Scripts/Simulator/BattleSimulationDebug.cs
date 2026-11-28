@@ -146,4 +146,9 @@ public class BattleSimulationDebug : MonoBehaviour
 
         return string.Join(", ", names);
     }
+
+    public void ButtonDebugger()
+    {
+        Debug.Log("Button");
+    }
 }

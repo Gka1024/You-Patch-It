@@ -5,9 +5,9 @@ using UnityEngine.UI;
 
 public class DesktopIconUI : MonoBehaviour, IPointerClickHandler
 {
-    [SerializeField] private Button target;
     [SerializeField] private Image selectBackground;
     [SerializeField] private TMP_Text label;
+    [SerializeField] private AppType appType;
 
     private static DesktopIconUI selected;
 
@@ -43,16 +43,15 @@ public class DesktopIconUI : MonoBehaviour, IPointerClickHandler
         }
 
         if (eventData.clickCount >= 2)
+        {
             Open();
+        }
     }
 
     public void Open()
     {
-        if (target == null || !target.IsInteractable())
-            return;
-
-        DesktopWireFrame.NextOrigin = (RectTransform)transform;
-        target.onClick.Invoke();
+        ApplicationWireFrame.NextOrigin = (RectTransform)transform;
+        UIManager_Temp.Instance.OpenApplication(appType);
     }
 
     private void SetSelected(bool value)

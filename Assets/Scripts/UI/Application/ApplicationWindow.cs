@@ -1,4 +1,5 @@
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.EventSystems;
@@ -11,22 +12,33 @@ using UnityEngine.UI;
 public class ApplicationWindow : MonoBehaviour, IPointerDownHandler
 {
     [SerializeField] private TMP_Text titleText;
-    [SerializeField] private Image titleBar;
+    [SerializeField] private RectTransform titlebar;
+    [SerializeField] private Image titleBarImage;
+    [SerializeField] private Image windowImage;
     [SerializeField] private Image iconImage;
     [SerializeField] private Sprite activeSprite;
     [SerializeField] private Sprite inactiveSprite;
-    [SerializeField] private Button closeButton;
+
     [SerializeField] private UnityEvent onClosed;
+
+    [SerializeField] private Button minimizeButton;
+    [SerializeField] private Button maximizeButton;
+    [SerializeField] private Button closeButton;
 
     public bool IsFocused { get; private set; }
     public bool IsMinimized { get; private set; }
+    public bool IsMaximized { get; private set; }
+
+    private Vector2 originalPosition;
+    private Vector2 originalSize;
 
     public AppType appType;
 
     private void Awake()
     {
-        if (closeButton != null)
-            closeButton.onClick.AddListener(Close);
+        minimizeButton.onClick.AddListener(Minimize);
+        maximizeButton.onClick.AddListener(MaximizeToggle);
+        closeButton.onClick.AddListener(Close);
     }
 
     private void OnEnable()
@@ -54,12 +66,6 @@ public class ApplicationWindow : MonoBehaviour, IPointerDownHandler
         iconImage.enabled = icon != null;
     }
 
-    public void Close()
-    {
-        onClosed.Invoke();
-        gameObject.SetActive(false);
-    }
-
     public void Focus()
     {
         IsFocused = true;
@@ -79,18 +85,66 @@ public class ApplicationWindow : MonoBehaviour, IPointerDownHandler
 
     public void SetFocused(bool value)
     {
-        if (titleBar == null)
+        if (titleBarImage == null)
             return;
 
         Sprite sprite = value ? activeSprite : inactiveSprite;
 
         if (sprite != null)
-            titleBar.sprite = sprite;
+            titleBarImage.sprite = sprite;
     }
 
     public void Minimize()
     {
-        Close();
+        gameObject.SetActive(false);
+    }
+
+    public void MaximizeToggle()
+    {
+        if (IsMaximized)
+        {
+            IsMaximized = false;
+            Restore();
+        }
+        else
+        {
+            IsMaximized = true;
+            Maximize();
+        }
+    }
+
+    private void Restore()
+    {
+        RectTransform rect = GetComponent<RectTransform>();
+
+        rect.anchoredPosition = originalPosition;
+        rect.sizeDelta = originalSize;
+
+        titlebar.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, rect.sizeDelta.x);
+        titleBarImage.rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, rect.sizeDelta.x);
+        windowImage.rectTransform.sizeDelta = originalSize;
+    }
+
+    private void Maximize()
+    {
+        RectTransform rect = GetComponent<RectTransform>();
+
+        originalPosition = rect.anchoredPosition;
+        originalSize = rect.sizeDelta;
+
+        rect.anchoredPosition = new Vector2(0, 10f);
+        rect.sizeDelta = new Vector2(640, 340);
+
+        titlebar.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, 640);
+        titleBarImage.rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, 640);
+        windowImage.rectTransform.sizeDelta = new Vector2(640, 340);
+    }
+
+    public void Close()
+    {
+        gameObject.SetActive(false);
+        UIManager_Temp.Instance.RemoveTaskbarIcon(appType);
+        onClosed.Invoke();
     }
 
     public void OnPointerDown(PointerEventData eventData)

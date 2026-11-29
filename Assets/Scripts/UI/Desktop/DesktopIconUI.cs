@@ -52,6 +52,7 @@ public class DesktopIconUI : MonoBehaviour, IPointerClickHandler
     {
         ApplicationWireFrame.NextOrigin = (RectTransform)transform;
         UIManager_Temp.Instance.OpenApplication(appType);
+        UIManager_Temp.Instance.OpenTaskBarButton(appType);
     }
 
     private void SetSelected(bool value)

@@ -7,7 +7,9 @@ public class UIManager_Temp : MonoBehaviour
 
     [SerializeField] private List<ApplicationWindow> applications;
     [SerializeField] private List<TaskbarIcon> taskbarIcons;
+
     private Dictionary<AppType, ApplicationWindow> applicationDictionary = new();
+    private Dictionary<AppType, TaskbarIcon> taskbarIconDictionary = new();
 
     private ApplicationWindow focusWindow;
 
@@ -15,6 +17,7 @@ public class UIManager_Temp : MonoBehaviour
     {
         Instance = this;
         RegisterApplicationDictionary();
+        RegisterTaskbarIconDictionary();
     }
 
     private void RegisterApplicationDictionary()
@@ -22,6 +25,14 @@ public class UIManager_Temp : MonoBehaviour
         foreach (ApplicationWindow app in applications)
         {
             applicationDictionary.Add(app.appType, app);
+        }
+    }
+
+    private void RegisterTaskbarIconDictionary()
+    {
+        foreach (TaskbarIcon app in taskbarIcons)
+        {
+            taskbarIconDictionary.Add(app.AppType, app);
         }
     }
 
@@ -42,9 +53,32 @@ public class UIManager_Temp : MonoBehaviour
         app.Focus();
     }
 
+    public void OpenTaskBarButton(AppType appType)
+    {
+        TaskbarIcon icon = taskbarIconDictionary[appType];
+
+        if (icon == null)
+        {
+            return;
+        }
+
+        if (!icon.gameObject.activeSelf)
+        { // 새로 연다는 뜻
+            icon.transform.SetAsLastSibling();
+        }
+
+        icon.gameObject.SetActive(true);
+    }
+
     public void MinimizeApplication()
     {
 
+    }
+
+    public void RemoveTaskbarIcon(AppType type)
+    {
+        TaskbarIcon icon = taskbarIcons.Find(x => x.AppType == type);
+        icon.gameObject.SetActive(false);
     }
 
     public void ToggleFocus(AppType type)

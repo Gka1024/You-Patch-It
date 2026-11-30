@@ -89,7 +89,7 @@ public class UIManager_Temp : MonoBehaviour
         }
         else
         {
-            focusWindow.Minimize();
+            focusWindow.gameObject.SetActive(false);
             focusWindow = null;
         }
     }

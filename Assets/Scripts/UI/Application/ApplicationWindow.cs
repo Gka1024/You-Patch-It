@@ -15,6 +15,8 @@ public class ApplicationWindow : MonoBehaviour, IPointerDownHandler
     [SerializeField] private RectTransform titlebar;
     [SerializeField] private Image titleBarImage;
     [SerializeField] private Image windowImage;
+    [SerializeField] private RectTransform windowEdge;
+
     [SerializeField] private Image iconImage;
     [SerializeField] private Sprite activeSprite;
     [SerializeField] private Sprite inactiveSprite;
@@ -96,7 +98,7 @@ public class ApplicationWindow : MonoBehaviour, IPointerDownHandler
 
     public void Minimize()
     {
-        gameObject.SetActive(false);
+        UIManager_Temp.Instance.ToggleFocus(appType);
     }
 
     public void MaximizeToggle()
@@ -120,9 +122,7 @@ public class ApplicationWindow : MonoBehaviour, IPointerDownHandler
         rect.anchoredPosition = originalPosition;
         rect.sizeDelta = originalSize;
 
-        titlebar.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, rect.sizeDelta.x);
-        titleBarImage.rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, rect.sizeDelta.x);
-        windowImage.rectTransform.sizeDelta = originalSize;
+        ResizeComponents(rect);
     }
 
     private void Maximize()
@@ -134,10 +134,15 @@ public class ApplicationWindow : MonoBehaviour, IPointerDownHandler
 
         rect.anchoredPosition = new Vector2(0, 10f);
         rect.sizeDelta = new Vector2(640, 340);
+        ResizeComponents(rect);
+    }
 
-        titlebar.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, 640);
-        titleBarImage.rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, 640);
-        windowImage.rectTransform.sizeDelta = new Vector2(640, 340);
+    public void ResizeComponents(RectTransform rect)
+    {
+        titlebar.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, rect.sizeDelta.x);
+        titleBarImage.rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, rect.sizeDelta.x);
+        windowImage.rectTransform.sizeDelta = rect.sizeDelta;
+        windowEdge.sizeDelta = rect.sizeDelta;
     }
 
     public void Close()

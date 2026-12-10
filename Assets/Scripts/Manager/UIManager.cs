@@ -1,10 +1,109 @@
+using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class UIManager : MonoBehaviour
 {
     public static UIManager Instance;
+    public WindowManager windowManager;
 
-    [Header("Base Tabs")]
+    [SerializeField] public Dictionary<CharacterRole, Sprite> roleSymbols = new();
+
+    [SerializeField] public Dictionary<AppType, DesktopIconUI> appDesk = new();
+    [SerializeField] public Dictionary<AppType, ApplicationWindow> appWindow = new();
+    [SerializeField] public Dictionary<AppType, TaskbarIcon> appTask = new();
+
+    public CharacterTableUI characterTableUI;
+    public BottomDisplayUI bottomDisplayUI;
+    public InspectorUI inspectorUI;
+    public CharacterPreviewUI previewUI;
+    public CharacterWinRateGraphUI winRateGraphUI;
+    public UnlockUI upgradeUI;
+    public DeveloperGoalUI goalUI;
+    public SeasonReportUI seasonReportUI;
+    public MailUI mailUI;
+    public CommunityUI communityUI;
+    public SettingsUI settingsUI;
+    public PatchAlertUI patchAlertUI;
+    public PatchNoteUI patchNoteUI;
+
+    public StartMenu startMenu;
+
+    public GameObject gameOverWindow;
+    public GameObject goalAlert;
+    public GameObject tooltipOverlay;
+
+    void Awake()
+    {
+        Instance = this;
+    }
+
+    public void OnCharacterClick(RuntimeCharacter character)
+    {
+        inspectorUI.Showcharacter(character);
+        bottomDisplayUI.SkillDescription.Initialize(character.OriginCharacter, roleSymbols[character.OriginCharacter.role]);
+        previewUI.SetCharacter(character.OriginCharacter);
+    }
+
+    public void OnClickSeasonReportItem(RuntimeCharacter character)
+    {
+        patchNoteUI.Start();
+        patchNoteUI.ShowCharacterOnSeasonReport(character);
+        windowManager.OpenApplication(AppType.Patchnote);
+    }
+
+    public void RefreshStartMenu()
+    {
+        startMenu.RefreshContent();
+    }
+
+    public void SetGameOverMenu(bool show)
+    {
+        gameOverWindow.SetActive(true);
+    }
+
+    public void OpenGoalWindow(bool showAlert = false)
+    {
+        //        goalAlert.SetActive(showAlert);
+        windowManager.OpenApplication(AppType.Goal);
+    }
+
+    public void OpenSeasonReport()
+    {
+
+    }
+
+    public void RegisterPatch(PatchRecord record)
+    {
+        patchAlertUI.RegisterPatch(record);
+    }
+
+    public void OpenGameExitMenu()
+    {
+
+    }
+
+    public GameObject ShowTooltipOverlay(string name, string desc)
+    {
+        tooltipOverlay.SetActive(true);
+
+        Tooltip descriptionUI = tooltipOverlay.GetComponent<Tooltip>();
+
+        descriptionUI.Initialize(name, desc);
+        descriptionUI.SetPosition(Input.mousePosition);
+
+        return tooltipOverlay;
+    }
+
+    public void RemoveTooltipOverlay()
+    {
+        tooltipOverlay.SetActive(false);
+    }
+
+}
+
+/*
+ [Header("Base Tabs")]
     public DashBoardUI dashBoardUI;
     public UpDisplayUI upDisplayUI;
     public BottomDisplayUI bottomDisplayUI;
@@ -50,4 +149,5 @@ public class UIManager : MonoBehaviour
     {
         InstantDescription.SetActive(false);
     }
-}
+
+    */

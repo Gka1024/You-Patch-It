@@ -56,8 +56,6 @@ public class SeasonReportRowUI : MonoBehaviour
 
     private void MoveTo()
     {
-        UIManager.Instance.patchNoteUI.Start();
-        UIManager.Instance.patchNoteUI.ShowCharacterOnSeasonReport(character);
-        UIManager.Instance.dashBoardUI.ShowPatchNote();
+        UIManager.Instance.OnClickSeasonReportItem(character);
     }
 }

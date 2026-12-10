@@ -153,9 +153,7 @@ public class CharacterRowUI : MonoBehaviour, IPointerEnterHandler, IPointerExitH
 
         Debug.Log(runtimeCharacter.OriginCharacter.name);
 
-        InspectorUI.Instance.Showcharacter(runtimeCharacter);
-        BottomDisplayUI.Instance.SkillDescription.Initialize(runtimeCharacter.OriginCharacter, Symbols);
-        UIManager.Instance.characterPreviewPopupUI.SetCharacter(runtimeCharacter.OriginCharacter);
+        UIManager.Instance.OnCharacterClick(runtimeCharacter);
     }
 
     public void OnClickRight()

@@ -136,7 +136,7 @@ public class SeasonManager : MonoBehaviour
             return;
 
         NextSeason();
-        UIManager.Instance.dashBoardUI.SetSeasonFinish(false);
+        //UIManager.Instance.dashBoardUI.SetSeasonFinish(false);
     }
 
     //====================================================
@@ -153,7 +153,7 @@ public class SeasonManager : MonoBehaviour
         DisplaySeason = CurrentSeason;
         DisplaySubSeason = CurrentSubSeason;
 
-        UIManager.Instance.upDisplayUI.Refresh();
+        UIManager.Instance.RefreshStartMenu();
 
         ChangeState(SeasonState.GeneratePlayer);
     }
@@ -206,8 +206,8 @@ public class SeasonManager : MonoBehaviour
                 break;
 
             case SeasonState.Patch:
-                UIManager.Instance.dashBoardUI.ShowCharacter();
-                UIManager.Instance.upDisplayUI.Refresh();
+                //   UIManager.Instance.dashBoardUI.ShowCharacter();
+                UIManager.Instance.RefreshStartMenu();
                 PatchManager.Instance.StartPatch();
                 break;
 
@@ -241,7 +241,7 @@ public class SeasonManager : MonoBehaviour
                 PickManager.Instance.UpdateAllCharacterPreference();
                 UIManager.Instance.bottomDisplayUI.ShowReaction();
                 if (!UIManager.Instance.bottomDisplayUI.UserReaction.LoopOn) UIManager.Instance.bottomDisplayUI.UserReaction.TurnOnLoop();
-                UIManager.Instance.alertUI.ClearAlerts();
+                UIManager.Instance.patchAlertUI.ClearAlerts();
                 break;
 
             case SeasonState.Trust:
@@ -267,8 +267,8 @@ public class SeasonManager : MonoBehaviour
                 OnSeasonEnd?.Invoke();
 
                 GoalManager.Instance.ChangeGoals();
-                UIManager.Instance.dashBoardUI.SetSeasonFinish(true);
-                UIManager.Instance.dashBoardUI.ShowSeasonReports();
+                //UIManager.Instance.dashBoardUI.SetSeasonFinish(true);
+                UIManager.Instance.OpenSeasonReport();
                 UIManager.Instance.seasonReportUI.Initialize(CurrentSeason);
                 UIManager.Instance.bottomDisplayUI.GoalPreview.Reset();
                 break;

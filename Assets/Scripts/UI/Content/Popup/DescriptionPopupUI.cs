@@ -16,12 +16,12 @@ public class DescriptionPopupUI : MonoBehaviour, IPointerEnterHandler, IPointerE
     {
         if (Name.Length > 0 || Description.Length > 0)
         {
-            UIManager.Instance.SpawnInstantDesc(Name, Description);
+            UIManager.Instance.ShowTooltipOverlay(Name, Description);
         }
     }
 
     public void OnPointerExit(PointerEventData eventData)
     {
-        UIManager.Instance.DespawnInstantDesc();
+        UIManager.Instance.RemoveTooltipOverlay();
     }
 }

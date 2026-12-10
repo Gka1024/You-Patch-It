@@ -16,6 +16,7 @@ public class ApplicationWindow : MonoBehaviour, IPointerDownHandler
     [SerializeField] private Image titleBarImage;
     [SerializeField] private Image windowImage;
     [SerializeField] private RectTransform windowEdge;
+    [SerializeField] private ApplicationContentScaler contentScaler;
 
     [SerializeField] private Image iconImage;
     [SerializeField] private Sprite activeSprite;
@@ -31,26 +32,21 @@ public class ApplicationWindow : MonoBehaviour, IPointerDownHandler
     public bool IsMinimized { get; private set; }
     public bool IsMaximized { get; private set; }
 
+    private Vector2 minimumSize;
+    public Vector2 GetMinimum => minimumSize;
+
     private Vector2 originalPosition;
     private Vector2 originalSize;
 
     public AppType appType;
+    public GameObject InsideObject;
 
     private void Awake()
     {
         minimizeButton.onClick.AddListener(Minimize);
         maximizeButton.onClick.AddListener(MaximizeToggle);
         closeButton.onClick.AddListener(Close);
-    }
-
-    private void OnEnable()
-    {
-        Focus();
-    }
-
-    private void OnDisable()
-    {
-
+        minimumSize = gameObject.GetComponent<RectTransform>().sizeDelta;
     }
 
     public void SetTitle(string title)
@@ -76,7 +72,7 @@ public class ApplicationWindow : MonoBehaviour, IPointerDownHandler
         SetFocused(true);
 
         transform.SetAsLastSibling();
-        UIManager_Temp.Instance.FocusWindow(this);
+        WindowManager.Instance.FocusWindow(this);
     }
 
     public void Unfocus()
@@ -98,7 +94,7 @@ public class ApplicationWindow : MonoBehaviour, IPointerDownHandler
 
     public void Minimize()
     {
-        UIManager_Temp.Instance.ToggleFocus(appType);
+        WindowManager.Instance.ToggleFocus(appType);
     }
 
     public void MaximizeToggle()
@@ -132,23 +128,20 @@ public class ApplicationWindow : MonoBehaviour, IPointerDownHandler
         originalPosition = rect.anchoredPosition;
         originalSize = rect.sizeDelta;
 
-        rect.anchoredPosition = new Vector2(0, 10f);
+        rect.anchoredPosition = new Vector2(0, 0);
         rect.sizeDelta = new Vector2(640, 340);
         ResizeComponents(rect);
     }
 
     public void ResizeComponents(RectTransform rect)
     {
-        titlebar.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, rect.sizeDelta.x);
-        titleBarImage.rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, rect.sizeDelta.x);
-        windowImage.rectTransform.sizeDelta = rect.sizeDelta;
-        windowEdge.sizeDelta = rect.sizeDelta;
+        contentScaler?.UpdateScale();
     }
 
     public void Close()
     {
         gameObject.SetActive(false);
-        UIManager_Temp.Instance.RemoveTaskbarIcon(appType);
+        WindowManager.Instance.RemoveTaskbarIcon(appType);
         onClosed.Invoke();
     }
 

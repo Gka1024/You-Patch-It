@@ -48,11 +48,10 @@ public class DesktopIconUI : MonoBehaviour, IPointerClickHandler
         }
     }
 
-    public void Open()
+    public virtual void Open()
     {
         ApplicationWireFrame.NextOrigin = (RectTransform)transform;
-        UIManager_Temp.Instance.OpenApplication(appType);
-        UIManager_Temp.Instance.OpenTaskBarButton(appType);
+        WindowManager.Instance.OpenApplication(appType);
     }
 
     private void SetSelected(bool value)

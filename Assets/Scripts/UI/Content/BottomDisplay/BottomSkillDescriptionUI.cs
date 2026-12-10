@@ -12,7 +12,7 @@ public class BottomSkillDescriptionUI : MonoBehaviour
     [SerializeField] private Image RoleImage;
     [SerializeField] private DescriptionPopupUI PopupSkillDescription;
 
-    public void Initialize(Character character, Image image)
+    public void Initialize(Character character, Sprite sprite)
     {
         if (character == null || character.skill == null)
             return;
@@ -20,7 +20,7 @@ public class BottomSkillDescriptionUI : MonoBehaviour
         characterName.text = $"{character.characterName} - {character.skill.skillName}";
         skillDescription.text = character.skill.skillDescription;
 
-        RoleImage.sprite = image.sprite;
+        RoleImage.sprite = sprite;
 
         // 툴팁에 표시할 효과 정보 생성
         RuntimeCharacter runtimeCharacter = RuntimeCharacterManager.Instance.GetRuntimeCharacter(character);

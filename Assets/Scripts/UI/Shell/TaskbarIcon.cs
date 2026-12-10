@@ -20,7 +20,7 @@ public class TaskbarIcon : MonoBehaviour
 
     private void Open()
     {
-        UIManager_Temp.Instance.ToggleFocus(appType);
+        WindowManager.Instance.ToggleFocus(appType);
     }
 
 }

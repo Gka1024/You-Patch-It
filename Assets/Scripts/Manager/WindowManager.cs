@@ -1,9 +1,9 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class UIManager_Temp : MonoBehaviour
+public class WindowManager : MonoBehaviour
 {
-    public static UIManager_Temp Instance;
+    public static WindowManager Instance;
 
     [SerializeField] private List<ApplicationWindow> applications;
     [SerializeField] private List<TaskbarIcon> taskbarIcons;
@@ -37,6 +37,12 @@ public class UIManager_Temp : MonoBehaviour
     }
 
     public void OpenApplication(AppType appType)
+    {
+        OpenWindow(appType);
+        OpenTaskBarButton(appType);
+    }
+
+    public void OpenWindow(AppType appType)
     {
         Debug.Log("[WindowManager] OpenApplication");
 
@@ -85,7 +91,7 @@ public class UIManager_Temp : MonoBehaviour
     {
         if (focusWindow == null || focusWindow.appType != type)
         {
-            OpenApplication(type);
+            OpenWindow(type);
         }
         else
         {
@@ -104,10 +110,15 @@ public class UIManager_Temp : MonoBehaviour
 public enum AppType
 {
     Dummy,
-    Character,
-    Data,
-    Upgrade,
-    Goal,
-    Report,
-    Patch
+    Character, // 캐릭터 성능
+    Stats, // 캐릭터 스탯
+    Description, // 캐릭터 설명
+    DataGraph, // 성능 그래프
+    Upgrade, // 업그레이드
+    Goal, // 목표
+    Report, // 시즌 리포트
+    Mail,
+    Community,
+    Settings,
+    Patchnote,
 }

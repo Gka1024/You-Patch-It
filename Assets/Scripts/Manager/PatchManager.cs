@@ -62,12 +62,10 @@ public class PatchManager : MonoBehaviour
 
         if (!GoalManager.Instance.IsGoalSet && GoalManager.Instance.IsGoalAvailable)
         {
-            UIManager.Instance.GoalUnsetAlert.GetComponent<TextMeshProUGUI>().color = Color.red;
-            UIManager.Instance.dashBoardUI.ShowGoals();
+            UIManager.Instance.OpenGoalWindow(true);
         }
         else
         {
-            UIManager.Instance.GoalUnsetAlert.GetComponent<TextMeshProUGUI>().color = Color.white;
             OnPatchConfirmed?.Invoke();
             SeasonManager.Instance.FinishPatch();
         }
@@ -99,7 +97,7 @@ public class PatchManager : MonoBehaviour
 
         appliedPatches.Add(record);
         undoStack.Push(record);
-        UIManager.Instance.alertUI.RegisterPatch(record);
+        UIManager.Instance.RegisterPatch(record);
 
         OnPatchApplied?.Invoke(record);
 

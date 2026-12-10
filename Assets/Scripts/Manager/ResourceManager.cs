@@ -61,7 +61,7 @@ public class    ResourceManager : MonoBehaviour
         CurSeasonIncome += money;
         CurSeasonOutcome += operatingCost;
 
-        UIManager.Instance.upDisplayUI.Refresh();
+        UIManager.Instance.RefreshStartMenu();
 
         Debug.Log($"Reward : +{developResource} Develop / {trust:+0;-0;0} Trust / +{money} Money / -{operatingCost} Operating Cost");
     }
@@ -84,7 +84,7 @@ public class    ResourceManager : MonoBehaviour
         CurSeasonTrust += AddTrust(trustPoint);
         AddMoney(money);
 
-        UIManager.Instance.upDisplayUI.Refresh();
+        UIManager.Instance.RefreshStartMenu();
     }
 
     public void AddReward(GoalReward reward)
@@ -92,7 +92,7 @@ public class    ResourceManager : MonoBehaviour
         CurSeasonResource += AddDevelopResource(reward.DevelopResource);
         CurSeasonTrust += AddTrust(reward.TrustPoint);
 
-        UIManager.Instance.upDisplayUI.Refresh();
+        UIManager.Instance.RefreshStartMenu();
     }
 
     //====================================================
@@ -149,7 +149,7 @@ public class    ResourceManager : MonoBehaviour
 
         developResource -= amount;
 
-        UIManager.Instance.upDisplayUI.Refresh();
+        UIManager.Instance.RefreshStartMenu();
 
         return true;
     }

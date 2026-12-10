@@ -12,7 +12,7 @@ public class BottomGoalPreviewUI : MonoBehaviour
 
     public void Initialize(GoalManager manager)
     {
-        MoveToButton.onClick.AddListener(UIManager.Instance.dashBoardUI.ShowGoals);
+        MoveToButton.onClick.AddListener(() => UIManager.Instance.OpenGoalWindow());
     }
 
     public void Reset()

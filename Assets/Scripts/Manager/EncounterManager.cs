@@ -10,7 +10,7 @@ public class EncounterManager : MonoBehaviour
 
     private Dictionary<int, Encounter> encounterDictionaryNegative = new();
 
-    [SerializeField] private EncounterPopupUI encounterPopup;
+    [SerializeField] private WarningPopup warningPopup;
 
     private void Awake()
     {
@@ -47,8 +47,7 @@ public class EncounterManager : MonoBehaviour
             ApplyResource(resource);
         }
 
-        encounterPopup.gameObject.SetActive(true);
-        encounterPopup.Initialize(encounter);
+        warningPopup.OpenEncounter(encounter);
     }
 
     private void ApplyResource(EncounterResource resource)

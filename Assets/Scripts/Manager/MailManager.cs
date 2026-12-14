@@ -26,11 +26,25 @@ public class MailManager : MonoBehaviour
         mailData.mailId = nextMailId++;
 
         mails.Add(mailData);
+        mailUI.AddMail(mailData);
 
         UpdateMailAlert();
     }
 
-    private void UpdateMailAlert()
+    public void SendTempMail()
+    {
+        MailData data = new MailData
+        {
+            mailType = MailType.Dummy,
+            sender = "발송인입니다",
+            title = "메일 제목입니다",
+            description = "로렘 입숨 돌롤 싯 아멧"
+        };
+
+        SendMail(data);
+    }
+
+    public void UpdateMailAlert()
     {
         bool hasUnreadMail = mails.Exists(mail => !mail.isRead);
 
@@ -40,10 +54,11 @@ public class MailManager : MonoBehaviour
 
 public enum MailType
 {
+    Dummy,
     SeasonReport,
     DeveloperNotice,
     CommunityReaction,
-    BalanceWarning
+    BalanceWarning,
 }
 
 [System.Serializable]

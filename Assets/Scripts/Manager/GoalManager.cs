@@ -297,12 +297,6 @@ public class GoalManager : MonoBehaviour
         if (GoalUI != null)
             GoalUI.ShowAlert(false);
 
-        if (BottomDisplayUI.Instance != null)
-        {
-            BottomDisplayUI.Instance.GoalPreview.SetText(selectedGoal);
-            BottomDisplayUI.Instance.ShowPreview();
-        }
-
         isGoalConfirmed = true;
         isRerollAvailable = false;
 

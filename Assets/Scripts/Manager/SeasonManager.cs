@@ -239,8 +239,7 @@ public class SeasonManager : MonoBehaviour
                 UIManager.Instance.patchNoteUI.Refresh();
                 UIManager.Instance.characterTableUI.ReArrangetable();
                 PickManager.Instance.UpdateAllCharacterPreference();
-                UIManager.Instance.bottomDisplayUI.ShowReaction();
-                if (!UIManager.Instance.bottomDisplayUI.UserReaction.LoopOn) UIManager.Instance.bottomDisplayUI.UserReaction.TurnOnLoop();
+                UIManager.Instance.TurnOnReactions();
                 UIManager.Instance.patchAlertUI.ClearAlerts();
                 break;
 
@@ -270,7 +269,6 @@ public class SeasonManager : MonoBehaviour
                 //UIManager.Instance.dashBoardUI.SetSeasonFinish(true);
                 UIManager.Instance.OpenSeasonReport();
                 UIManager.Instance.seasonReportUI.Initialize(CurrentSeason);
-                UIManager.Instance.bottomDisplayUI.GoalPreview.Reset();
                 break;
         }
     }

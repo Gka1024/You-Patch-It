@@ -5,7 +5,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class BottomUserReactionUI : MonoBehaviour
+public class CommunityUserReaction : MonoBehaviour
 {
     [Header("References")]
     [SerializeField] private TMP_Text[] reactions;

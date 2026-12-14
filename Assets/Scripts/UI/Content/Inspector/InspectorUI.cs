@@ -113,8 +113,6 @@ public class InspectorUI : MonoBehaviour
         currentCharacterPatches.Clear();
 
         SetRoleImage(character.OriginCharacter.role);
-        SetCharacterSkillDescription();
-
         Refresh();
     }
 
@@ -152,10 +150,6 @@ public class InspectorUI : MonoBehaviour
         };
     }
 
-    private void SetCharacterSkillDescription()
-    {
-        UIManager.Instance.bottomDisplayUI.ShowDescription();
-    }
 
     // ==============================
     // Initialize

@@ -14,7 +14,7 @@ public class UIManager : MonoBehaviour
     [SerializeField] public Dictionary<AppType, TaskbarIcon> appTask = new();
 
     public CharacterTableUI characterTableUI;
-    public BottomDisplayUI bottomDisplayUI;
+    public BottomSkillDescriptionUI skillDescriptionUI;
     public InspectorUI inspectorUI;
     public CharacterPreviewUI previewUI;
     public CharacterWinRateGraphUI winRateGraphUI;
@@ -41,7 +41,7 @@ public class UIManager : MonoBehaviour
     public void OnCharacterClick(RuntimeCharacter character)
     {
         inspectorUI.Showcharacter(character);
-        bottomDisplayUI.SkillDescription.Initialize(character.OriginCharacter, roleSymbols[character.OriginCharacter.role]);
+        skillDescriptionUI.Initialize(character.OriginCharacter, roleSymbols[character.OriginCharacter.role]);
         previewUI.SetCharacter(character.OriginCharacter);
     }
 
@@ -60,6 +60,11 @@ public class UIManager : MonoBehaviour
     public void SetGameOverMenu(bool show)
     {
         gameOverWindow.SetActive(true);
+    }
+
+    public void TurnOnReactions()
+    {
+        communityUI.StartLoop();
     }
 
     public void OpenGoalWindow(bool showAlert = false)

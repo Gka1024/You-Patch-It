@@ -20,6 +20,12 @@ public class WindowManager : MonoBehaviour
         RegisterTaskbarIconDictionary();
     }
 
+    void Start()
+    {
+        InputManager.Instance.OnEscapePressed += CloseFocusedWindow;
+    }
+
+
     private void RegisterApplicationDictionary()
     {
         foreach (ApplicationWindow app in applications)
@@ -103,6 +109,11 @@ public class WindowManager : MonoBehaviour
     public void FocusWindow(ApplicationWindow window)
     {
         focusWindow = window;
+    }
+
+    public void CloseFocusedWindow()
+    {
+        focusWindow.Close();
     }
 
 }

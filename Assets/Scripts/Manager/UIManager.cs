@@ -30,6 +30,7 @@ public class UIManager : MonoBehaviour
     public StartMenu startMenu;
 
     public GameObject gameOverWindow;
+    public GameObject gameExitMenu;
     public GameObject goalAlert;
     public GameObject tooltipOverlay;
 
@@ -85,7 +86,7 @@ public class UIManager : MonoBehaviour
 
     public void OpenGameExitMenu()
     {
-
+        gameExitMenu.SetActive(true);
     }
 
     public GameObject ShowTooltipOverlay(string name, string desc)
@@ -104,6 +105,8 @@ public class UIManager : MonoBehaviour
     {
         tooltipOverlay.SetActive(false);
     }
+
+
 
 }
 

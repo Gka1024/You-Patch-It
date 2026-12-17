@@ -13,6 +13,8 @@ public class StartMenu : MonoBehaviour
     [SerializeField] private TMP_Text PlayersCountText;
     [SerializeField] private TMP_Text MoneyText;
 
+    [SerializeField] private Button gameExitButton;
+
     private static readonly int OpenHash = Animator.StringToHash("Open");
     private static readonly int CloseHash = Animator.StringToHash("Close");
 
@@ -20,6 +22,12 @@ public class StartMenu : MonoBehaviour
     {
         isMenuOpen = false;
         startButton.onClick.AddListener(ToggleMenu);
+        gameExitButton.onClick.AddListener(OpenGameExitMenu);
+    }
+
+    void Start()
+    {
+        InputManager.Instance.OnWindowPressed += ToggleMenu;
     }
 
     public void ToggleMenu()
@@ -32,6 +40,11 @@ public class StartMenu : MonoBehaviour
         {
             Open();
         }
+    }
+
+    private void OpenGameExitMenu()
+    {
+        UIManager.Instance.OpenGameExitMenu();
     }
 
     public void Open()

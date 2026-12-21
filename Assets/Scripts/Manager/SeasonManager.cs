@@ -60,7 +60,14 @@ public class SeasonManager : MonoBehaviour
     private void Start()
     {
         UnlockManager.Instance.OnUnlockChanged += IsSubSeasonChaged;
+        //StartCoroutine(StartOnLoad());
+    }
+
+    private IEnumerator StartOnLoad()
+    {
         StartSeason();
+
+        yield return 0;
     }
 
     private void OnDestroy()
@@ -320,5 +327,48 @@ public class SeasonManager : MonoBehaviour
             simulationLoadingPanel.SetActive(false);
 
         FinishSimulation();
+    }
+
+    // Save
+
+    public SeasonManagerSaveData CreateSaveData()
+    {
+        return new SeasonManagerSaveData
+        {
+            currentSeason = CurrentSeason,
+            currentSubSeason = CurrentSubSeason,
+
+            displaySeason = DisplaySeason,
+            displaySubSeason = DisplaySubSeason,
+
+            seasonSeed = SeasonSeed,
+
+            currentState = (int)CurrentState,
+            isSeasonFinished = isSeasonFinished
+        };
+    }
+
+    public void RestoreSaveData(SeasonManagerSaveData data)
+    {
+        CurrentSeason = data.currentSeason;
+        CurrentSubSeason = data.currentSubSeason;
+
+        DisplaySeason = data.displaySeason;
+        DisplaySubSeason = data.displaySubSeason;
+
+        SeasonSeed = data.seasonSeed;
+
+        CurrentState = (SeasonState)data.currentState;
+        isSeasonFinished = data.isSeasonFinished;
+
+        players = PlayerManager.Instance.GetPlayers().ToList();
+
+        matches.Clear();
+        results.Clear();
+
+        if (UnlockManager.Instance.IsUnlocked(ADDITIONAL_SUBSEASON))
+            SubSeasonCount = 4;
+        else
+            SubSeasonCount = 3;
     }
 }

@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 37b1eb9491cf7b24a8682401477f74b7, type: 3}
   m_Name: 01_OneTrickPlayer
   m_EditorClassIdentifier: 
+  id: 1
   spawnWeight: 80
   preferenceShape: 1
   metaDependence: 10

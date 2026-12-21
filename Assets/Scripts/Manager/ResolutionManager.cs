@@ -15,10 +15,26 @@ public class ResolutionManager : MonoBehaviour
     {
         InitializeResolutions();
 
-        fullScreenToggle.SetIsOnWithoutNotify(Screen.fullScreen);
-        fullScreenToggle.onValueChanged.AddListener(SetFullScreen);
+        GameSettings.DisplaySettings settings = SettingsManager.Instance.Settings.display;
+
+        int currentIndex = resolutions.FindIndex(value =>
+            value.width == settings.resolutionWidth &&
+            value.height == settings.resolutionHeight);
+
+        if (currentIndex < 0)
+            currentIndex = 0;
+
+        resolutionDropdown.SetValueWithoutNotify(currentIndex);
+        resolutionDropdown.RefreshShownValue();
+
+        fullScreenToggle.SetIsOnWithoutNotify(settings.isFullScreen);
 
         resolutionDropdown.onValueChanged.AddListener(SetResolution);
+        fullScreenToggle.onValueChanged.AddListener(SetFullScreen);
+
+        // 저장된 설정 적용
+        SetResolution(currentIndex);
+        SetFullScreen(settings.isFullScreen);
     }
 
     private void InitializeResolutions()
@@ -68,12 +84,20 @@ public class ResolutionManager : MonoBehaviour
             Screen.fullScreen
         );
 
+        GameSettings.DisplaySettings settings =
+            SettingsManager.Instance.Settings.display;
+
+        settings.resolutionWidth = resolution.width;
+        settings.resolutionHeight = resolution.height;
+
         Debug.Log($"해상도 변경: {resolution.width}x{resolution.height}");
     }
 
     public void SetFullScreen(bool isFullScreen)
     {
         Screen.fullScreen = isFullScreen;
+
+        SettingsManager.Instance.Settings.display.isFullScreen = isFullScreen;
 
         Debug.Log($"화면 모드 변경: {(isFullScreen ? "전체 화면" : "창 모드")}");
     }

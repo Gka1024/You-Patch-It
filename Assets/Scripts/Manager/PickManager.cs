@@ -424,4 +424,43 @@ public class PickManager : MonoBehaviour
             Debug.Log($"[선호도] {kvp.Key.OriginCharacter.characterName} : {kvp.Value:F1} ");
         }
     }
+
+    // Save
+
+    public PickManagerSaveData CreateSaveData()
+    {
+        PickManagerSaveData data = new PickManagerSaveData();
+
+        foreach (var pair in characterPreferenceDictionary)
+        {
+            data.characterPreferences.Add(new CharacterPreferenceSaveData
+            {
+                characterId = pair.Key.OriginCharacter.id,
+                preference = pair.Value
+            });
+        }
+
+        return data;
+    }
+
+    public void RestoreSaveData(PickManagerSaveData data, RuntimeCharacterManager characterManager)
+    {
+        characterPreferenceDictionary.Clear();
+
+        sumPickScore.Clear();
+        timePicked.Clear();
+
+        foreach (CharacterPreferenceSaveData entry in data.characterPreferences)
+        {
+            RuntimeCharacter character = characterManager.GetRuntimeCharacter(entry.characterId);
+
+            if (character == null)
+            {
+                Debug.LogWarning($"캐릭터 선호도 복원 실패: Character ID {entry.characterId}");
+                continue;
+            }
+
+            characterPreferenceDictionary.Add(character, entry.preference);
+        }
+    }
 }

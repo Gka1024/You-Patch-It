@@ -29,6 +29,11 @@ public class SettingsUI : MonoBehaviour
         }
     }
 
+    private void OnDisable()
+    {
+        SettingsManager.Instance.SaveSettings();
+    }
+
     private void ShowContents(SettingsType type)
     {
         RemoveAll();

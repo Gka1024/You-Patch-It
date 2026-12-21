@@ -271,18 +271,25 @@ public class InspectorUI : MonoBehaviour
     private void ApplyPatch()
     {
         if (currentCharacter == null)
+        {
+            Debug.Log("CurrentCharacterNull");
             return;
+        }
 
         if (currentCharacterPatches.Count == 0)
         {
-            PatchReasonUI.SetActive(false);
+            Debug.Log("PatchCountZero");
             return;
         }
 
         string description = PatchReasonInput.text.Trim();
 
         if (!PatchManager.Instance.ApplyPatch(currentCharacter, currentCharacterPatches, description))
+        {
+            Debug.Log("WhyHereStop");
             return;
+        }
+
 
         currentCharacterPatches.Clear();
         PatchReasonUI.SetActive(false);

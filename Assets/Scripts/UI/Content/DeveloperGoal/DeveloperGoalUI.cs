@@ -11,7 +11,8 @@ public class DeveloperGoalUI : MonoBehaviour
     public GameObject GoalUIPrefab;
 
     [SerializeField] private TMP_Text SeasonText;
-    [SerializeField] private TMP_Text TitleText;
+    [SerializeField] private TMP_Text leftTitleText;
+    [SerializeField] private TMP_Text mainTitleText;
     [SerializeField] private TMP_Text DRReward;
     [SerializeField] private TMP_Text TPReward;
     [SerializeField] private TMP_Text RerollCost;
@@ -73,7 +74,8 @@ public class DeveloperGoalUI : MonoBehaviour
 
         selectedIndex = index;
         ConfirmButton.interactable = true;
-        TitleText.text = goalsUI[index].Goal.Title;
+        leftTitleText.text = goalsUI[index].Goal.Title;
+        mainTitleText.text = goalsUI[index].Goal.Title;
 
         RefreshSelectionUI();
     }
@@ -112,7 +114,8 @@ public class DeveloperGoalUI : MonoBehaviour
 
     public void ResetCurrentGoalAlert()
     {
-        TitleText.SetText("목표를 선택해 주세요.");
+        mainTitleText.SetText("목표를 선택해 주세요.");
+        leftTitleText.SetText("");
     }
 
     public void SetRerollCostValue(int value)

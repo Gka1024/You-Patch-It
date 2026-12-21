@@ -79,4 +79,37 @@ public class UnlockManager : MonoBehaviour
 
         return true;
     }
+
+
+    // Save
+
+    public UnlockManagerSaveData CreateSaveData()
+    {
+        UnlockManagerSaveData data = new();
+
+        foreach (int id in unlocked)
+        {
+            data.unlockedIds.Add(id);
+        }
+
+        return data;
+    }
+
+    public void RestoreSaveData(UnlockManagerSaveData data)
+    {
+        unlocked.Clear();
+
+        foreach (int id in data.unlockedIds)
+        {
+            if (!unlockDictionary.ContainsKey(id))
+            {
+                Debug.LogWarning($"존재하지 않는 Unlock ID: {id}");
+                continue;
+            }
+
+            unlocked.Add(id);
+        }
+
+        OnUnlockChanged?.Invoke();
+    }
 }

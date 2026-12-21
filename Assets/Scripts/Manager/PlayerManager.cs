@@ -332,6 +332,58 @@ public class PlayerManager : MonoBehaviour
 
         seasonPlayerModifier += value;
     }
+
+    //====================================================
+    // Save
+    //====================================================
+
+    public PlayerManagerSaveData CreateSaveData()
+    {
+        PlayerManagerSaveData data = new PlayerManagerSaveData
+        {
+            currentPlayerCount = currentPlayerCount
+        };
+
+        foreach (RuntimePlayer player in players)
+            data.players.Add(player.CreateSaveData());
+
+        return data;
+    }
+
+    public void RestoreSaveData(PlayerManagerSaveData data, RuntimeCharacterManager characterManager)
+    {
+        players.Clear();
+
+        currentPlayerCount = data.currentPlayerCount;
+
+        Dictionary<int, PlayerProfile> profileTable = new();
+
+        foreach (PlayerProfile profile in playerProfiles)
+        {
+            if (profile == null)
+                continue;
+
+            if (!profileTable.TryAdd(profile.id, profile))
+                Debug.LogError($"중복된 PlayerProfile ID: {profile.id}");
+        }
+
+        foreach (PlayerSaveData playerData in data.players)
+        {
+            if (!profileTable.TryGetValue(playerData.profileId, out PlayerProfile profile))
+            {
+                Debug.LogWarning($"PlayerProfile을 찾을 수 없습니다. ID: {playerData.profileId}");
+                continue;
+            }
+
+            RuntimePlayer player = new RuntimePlayer(profile, playerData);
+
+            player.RestoreKnownPickRates(playerData.knownPickRates, characterManager);
+
+            players.Add(player);
+        }
+
+        Debug.Log($"플레이어 복원 완료 - 목표 인구수: {currentPlayerCount}, 실제 인원수: {players.Count}");
+    }
 }
 
 public enum PlayerTier

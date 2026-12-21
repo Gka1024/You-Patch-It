@@ -33,7 +33,7 @@ public class RuntimeCharacterManager : MonoBehaviour
         }
     }
 
-    public void Initialize(CharacterDatabase database)
+    public void Initialize(CharacterDatabase database) // 게임 처음 실행할 때 한번만 실행
     {
         characterDatabase = database;
 
@@ -61,21 +61,23 @@ public class RuntimeCharacterManager : MonoBehaviour
 
     public RuntimeCharacter AddRandomCharacter(System.Random random)
     {
+        if (primalAdditionalCharacterIds.Count > 0)
+        {
+            int id = primalAdditionalCharacterIds[0];
+
+            RuntimeCharacter character = AddRuntimeCharacter(id);
+            primalAdditionalCharacterIds.RemoveAt(0);
+
+            return character;
+        }
+
         if (!HasLockedCharacter())
         {
             AddedRuntimeCharacter = null;
             return null;
         }
 
-        if (primalAdditionalCharacterIds.Count > 0)
-        {
-            RuntimeCharacter character = AddRuntimeCharacter(primalAdditionalCharacterIds[0]);
-            primalAdditionalCharacterIds.RemoveAt(0);
-            return character;
-        }
-
         int index = random.Next(lockedCharacters.Count);
-
         Character selected = lockedCharacters.ElementAt(index);
 
         lockedCharacters.Remove(selected);
@@ -148,5 +150,66 @@ public class RuntimeCharacterManager : MonoBehaviour
         List<RuntimeCharacter> characters = runtimeCharacters.Values.ToList();
 
         return characters[Random.Range(0, characters.Count)];
+    }
+
+    // Save
+
+    public RuntimeCharacterManagerSaveData CreateSaveData()
+    {
+        RuntimeCharacterManagerSaveData data = new RuntimeCharacterManagerSaveData();
+
+        foreach (RuntimeCharacter character in runtimeCharacters.Values)
+            data.characters.Add(character.CreateSaveData());
+
+        foreach (Character character in lockedCharacters)
+            data.lockedCharacterIds.Add(character.id);
+
+        data.additionalCharacterIds.AddRange(primalAdditionalCharacterIds);
+
+        return data;
+    }
+
+    public void RestoreSaveData(RuntimeCharacterManagerSaveData data, CharacterDatabase database = null)
+    {
+        characterDatabase = database == null ? characterDatabase : database;
+
+        runtimeCharacters.Clear();
+        lockedCharacters.Clear();
+        primalAdditionalCharacterIds.Clear();
+
+        foreach (RuntimeCharacterSaveData characterData in data.characters)
+        {
+            Character original = characterDatabase.GetCharacter(characterData.characterId);
+
+            if (original == null)
+            {
+                Debug.LogWarning($"캐릭터를 찾을 수 없습니다. ID: {characterData.characterId}");
+                continue;
+            }
+
+            RuntimeCharacter runtime = new RuntimeCharacter(original);
+            runtime.RestoreStats(characterData.stats);
+
+            runtimeCharacters.Add(original.id, runtime);
+        }
+
+        foreach (int id in data.lockedCharacterIds)
+        {
+            Character character = characterDatabase.GetCharacter(id);
+
+            if (character == null)
+            {
+                Debug.LogWarning($"잠금 캐릭터를 찾을 수 없습니다. ID: {id}");
+                continue;
+            }
+
+            lockedCharacters.Add(character);
+        }
+
+        primalAdditionalCharacterIds.AddRange(data.additionalCharacterIds);
+
+        AddedRuntimeCharacter = null;
+
+        Debug.Log($"캐릭터 복원 완료 - 활성: {runtimeCharacters.Count}, 잠금: {lockedCharacters.Count}, 추가 대기: {primalAdditionalCharacterIds.Count}");
     }
 }

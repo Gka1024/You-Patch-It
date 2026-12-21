@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 37b1eb9491cf7b24a8682401477f74b7, type: 3}
   m_Name: 02_TwoMains
   m_EditorClassIdentifier: 
+  id: 2
   spawnWeight: 120
   preferenceShape: 2
   metaDependence: 50

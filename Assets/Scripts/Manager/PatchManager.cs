@@ -84,6 +84,7 @@ public class PatchManager : MonoBehaviour
         if (!ResourceManager.Instance.SpendDevelopResource(requiredResource))
         {
             UIManager.Instance.inspectorUI.ShowPatchResourceLackAlert(true);
+            Debug.Log("Resource Lack");
             return false;
         }
 

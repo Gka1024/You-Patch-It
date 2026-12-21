@@ -1,11 +1,11 @@
 using UnityEngine;
 
-public class    ResourceManager : MonoBehaviour
+public class ResourceManager : MonoBehaviour
 {
     public static ResourceManager Instance { get; private set; }
 
     [Header("Resource")]
-    [SerializeField] private int developResource;
+    [SerializeField] private int developResource = 300;
 
     [Header("Trust")]
     [SerializeField]
@@ -13,7 +13,7 @@ public class    ResourceManager : MonoBehaviour
     private float trust = 50f;
 
     [Header("Money")]
-    [SerializeField] private int money;
+    [SerializeField] private int money = 1000;
 
     public int GetTrust => Mathf.RoundToInt(trust);
     public int GetDevelop => developResource;
@@ -30,10 +30,13 @@ public class    ResourceManager : MonoBehaviour
     private void Awake()
     {
         Instance = this;
+    }
 
-        trust = 50f;
-        developResource = 300;
-        money = 1000;
+    public void SetStartResource(float trust, int dv, int money)
+    {
+        this.trust = trust;
+        this.developResource = dv;
+        this.money = money;
     }
 
     public void ResetCurrentSeason()
@@ -132,7 +135,7 @@ public class    ResourceManager : MonoBehaviour
 
     public int AddDevelopResource(int amount)
     {
-        if(amount < 0)
+        if (amount < 0)
         {
             SpendDevelopResource(-amount);
             return amount;
@@ -173,5 +176,36 @@ public class    ResourceManager : MonoBehaviour
         money -= amount;
 
         return true;
+    }
+
+    // Save
+
+    public ResourceManagerSaveData CreateSaveData()
+    {
+        return new ResourceManagerSaveData
+        {
+            developResource = developResource,
+            trust = trust,
+            money = money,
+
+            curSeasonTrust = CurSeasonTrust,
+            curSeasonResource = CurSeasonResource,
+            curSeasonIncome = CurSeasonIncome,
+            curSeasonOutcome = CurSeasonOutcome
+        };
+    }
+
+    public void RestoreSaveData(ResourceManagerSaveData data)
+    {
+        developResource = data.developResource;
+        trust = Mathf.Clamp(data.trust, 0f, 100f);
+        money = data.money;
+
+        CurSeasonTrust = data.curSeasonTrust;
+        CurSeasonResource = data.curSeasonResource;
+        CurSeasonIncome = data.curSeasonIncome;
+        CurSeasonOutcome = data.curSeasonOutcome;
+
+        UIManager.Instance.RefreshStartMenu();
     }
 }

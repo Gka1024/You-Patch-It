@@ -26,11 +26,11 @@ public class CharacterStatistics
 
     public float AverageSurvivalTime => MatchCount == 0 ? 0 : TotalSurvivalTime / MatchCount;
 
-    public float AverageAttackCount => MatchCount == 0 ? 0 : AttackCount / MatchCount;
+    public float AverageAttackCount => MatchCount == 0 ? 0 : (float)AttackCount / MatchCount;
 
     public float AverageMoveDistance => MatchCount == 0 ? 0 : MoveDistance / MatchCount;
 
-    public float AverageSkillCount => MatchCount == 0 ? 0 : SkillCount / MatchCount;
+    public float AverageSkillCount => MatchCount == 0 ? 0 : (float)SkillCount / MatchCount;
 
     public Dictionary<PlayerTier, TierStatistics> TierStatistics = new();
 

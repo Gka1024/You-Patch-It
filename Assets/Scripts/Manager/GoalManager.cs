@@ -68,8 +68,6 @@ public class GoalManager : MonoBehaviour
         GenerateGoals();
         SyncUnlocks();
 
-        SetGoals();
-
         GoalUI.Initialize(shuffledGoals, this);
         BottomGoalUI.Initialize(this);
 

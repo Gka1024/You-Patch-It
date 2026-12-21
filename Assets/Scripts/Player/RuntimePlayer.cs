@@ -46,6 +46,44 @@ public class RuntimePlayer
         GeneratePreferences(profile, tier, random);
     }
 
+    public RuntimePlayer(PlayerProfile profile, PlayerSaveData data)
+    {
+        OriginalProfile = profile;
+        Tier = (PlayerTier)data.tier;
+
+        ReactionTime = data.reactionTime;
+        Consistency = data.consistency;
+        ExecutionSkill = data.executionSkill;
+        DecisionAccuracy = data.decisionAccuracy;
+
+        MetaKnowledge = data.metaKnowledge;
+        MetaDependence = data.metaDependence;
+        RiskTaking = data.riskTaking;
+
+        PreferenceShape = (PreferenceShape)data.preferenceShape;
+
+        foreach (var preference in data.classPreferences)
+            ClassPreferences.Add((CharacterRole)preference.characterRole, preference.preference);
+    }
+
+    public void RestoreKnownPickRates(List<KnownPickRateSaveData> data, RuntimeCharacterManager characterManager)
+    {
+        KnownPickRates.Clear();
+
+        foreach (KnownPickRateSaveData entry in data)
+        {
+            RuntimeCharacter character = characterManager.GetRuntimeCharacter(entry.characterId);
+
+            if (character == null)
+            {
+                Debug.LogWarning($"KnownPickRates 복원 실패: Character ID {entry.characterId}");
+                continue;
+            }
+
+            KnownPickRates[character] = entry.pickRate;
+        }
+    }
+
     //========================================================
     // Combat
     //========================================================
@@ -193,6 +231,47 @@ public class RuntimePlayer
 
         return (float)(standard * sigma);
     }
+
+    public PlayerSaveData CreateSaveData()
+    {
+        PlayerSaveData data = new PlayerSaveData
+        {
+            profileId = OriginalProfile.id,
+            tier = (int)Tier,
+
+            reactionTime = ReactionTime,
+            consistency = Consistency,
+            executionSkill = ExecutionSkill,
+            decisionAccuracy = DecisionAccuracy,
+
+            metaKnowledge = MetaKnowledge,
+
+            metaDependence = MetaDependence,
+            riskTaking = RiskTaking,
+
+            preferenceShape = (int)PreferenceShape
+        };
+
+        foreach (var pair in ClassPreferences)
+        {
+            data.classPreferences.Add(new ClassPreferenceSaveData
+            {
+                characterRole = (int)pair.Key,
+                preference = pair.Value
+            });
+        }
+
+        foreach (var pair in KnownPickRates)
+        {
+            data.knownPickRates.Add(new KnownPickRateSaveData
+            {
+                characterId = pair.Key.OriginCharacter.id,
+                pickRate = pair.Value
+            });
+        }
+
+        return data;
+    }
 }
 public enum PreferenceShape
 {
@@ -202,3 +281,4 @@ public enum PreferenceShape
     Balanced,
     Flexible
 }
+

@@ -5,6 +5,7 @@ using UnityEngine.UI;
 public class Tooltip : MonoBehaviour
 {
     [Header("References")]
+    [SerializeField] private TMP_Text titleText;
     [SerializeField] private TMP_Text tooltipText;
     [SerializeField] private RectTransform targetRect;
 
@@ -31,25 +32,34 @@ public class Tooltip : MonoBehaviour
     {
         SetTitle(title);
         SetDesc(desc);
+        ResizeBox();
     }
 
     private void SetTitle(string text)
     {
-        
+        titleText.SetText(text);
     }
 
     public void SetDesc(string text)
     {
         tooltipText.SetText(text);
-        ResizeBox();
     }
 
     private void ResizeBox()
     {
+        titleText.ForceMeshUpdate();
         tooltipText.ForceMeshUpdate();
 
-        Vector2 textSize = tooltipText.GetRenderedValues(false);
-        targetRect.sizeDelta = textSize + padding;
+        Vector2 titleSize = titleText.GetRenderedValues(false);
+        Vector2 descSize = tooltipText.GetRenderedValues(false);
+
+        float width = Mathf.Max(titleSize.x, descSize.x);
+        float height = titleSize.y + descSize.y;
+
+        targetRect.sizeDelta = new Vector2(
+            width + padding.x,
+            height + padding.y
+        );
     }
 
     public void SetPosition(Vector2 screenPosition)

@@ -16,6 +16,10 @@ public class AudioManager : MonoBehaviour
     [Header("Audio Mixer")]
     [SerializeField] private AudioMixer audioMixer;
 
+    [Header("Sound Settings")]
+    private float masterVolume = 1f;
+    private bool isMuted;
+
     private void Awake()
     {
         if (Instance != null)
@@ -31,8 +35,19 @@ public class AudioManager : MonoBehaviour
 
     public void SetMasterVolume(float volume)
     {
-        Debug.Log("!@#");
-        SetVolume("MASTER_VOLUME", volume);
+        masterVolume = Mathf.Clamp01(volume);
+        ApplyMasterVolume();
+    }
+
+    public void SetMuted(bool muted)
+    {
+        isMuted = muted;
+        ApplyMasterVolume();
+    }
+
+    private void ApplyMasterVolume()
+    {
+        SetVolume("MASTER_VOLUME", isMuted ? 0f : masterVolume);
     }
 
     public void SetBGMVolume(float volume)
@@ -87,5 +102,17 @@ public class AudioManager : MonoBehaviour
     public void StopBGM()
     {
         bgmSource.Stop();
+    }
+
+    public void ApplySettings(GameSettings.AudioSettings settings)
+    {
+        masterVolume = settings.masterVolume;
+        isMuted = settings.isMuted;
+
+        SetBGMVolume(settings.bgmVolume);
+        SetSFXVolume(settings.sfxVolume);
+        SetUIVolume(settings.uiVolume);
+
+        ApplyMasterVolume();
     }
 }

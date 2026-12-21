@@ -141,15 +141,12 @@ public class StatisticsManager : MonoBehaviour
 
         int totalPickCount = 0;
 
-        for (int subSeason = 1; subSeason <= 3; subSeason++)
+        foreach (int pickCount in pickData.Values)
         {
-            if (pickData.TryGetValue(subSeason, out int pickCount))
-            {
-                totalPickCount += pickCount;
-            }
+            totalPickCount += pickCount;
         }
 
-        int totalBattleCount = battleData.Values.DefaultIfEmpty(0).Max();
+        int totalBattleCount = battleData.Values.DefaultIfEmpty(0).Sum();
 
         if (totalBattleCount <= 0)
             return 0f;
@@ -346,7 +343,7 @@ public class StatisticsManager : MonoBehaviour
             tierStat.WinCount++;
         }
 
-       // Debug.Log($"[Matchup] {self.OriginCharacter.characterName} vs {enemy.OriginCharacter.characterName} | Tier: {tier} | Winner: {isWinner} | Win: {matchup.WinCount}/{matchup.MatchCount} | Rate: {matchup.WinRate:F1}%");
+        // Debug.Log($"[Matchup] {self.OriginCharacter.characterName} vs {enemy.OriginCharacter.characterName} | Tier: {tier} | Winner: {isWinner} | Win: {matchup.WinCount}/{matchup.MatchCount} | Rate: {matchup.WinRate:F1}%");
     }
 
     // =========================================================
@@ -441,6 +438,329 @@ public class StatisticsManager : MonoBehaviour
         {
             pastMatchDatas.Add(pair.Key, new MatchupStatistics(pair.Value));
         }
+    }
+
+    // Save
+
+    private CharacterStatisticsSaveData CreateCharacterStatisticsSaveData(CharacterStatistics statistics)
+    {
+        CharacterStatisticsSaveData data = new()
+        {
+            matchCount = statistics.MatchCount,
+            winCount = statistics.WinCount,
+            loseCount = statistics.LoseCount,
+
+            totalDamage = statistics.TotalDamage,
+            attackCount = statistics.AttackCount,
+            skillCount = statistics.SkillCount,
+
+            moveDistance = statistics.MoveDistance,
+            totalSurvivalTime = statistics.TotalSurvivalTime
+        };
+
+        foreach (var pair in statistics.TierStatistics)
+        {
+            TierStatistics tierStatistics = pair.Value;
+
+            data.tierStatistics.Add(new TierStatisticsSaveData
+            {
+                tier = (int)pair.Key,
+
+                matchCount = tierStatistics.MatchCount,
+                winCount = tierStatistics.WinCount,
+                loseCount = tierStatistics.LoseCount,
+
+                totalDamage = tierStatistics.TotalDamage,
+                totalSurvivalTime = tierStatistics.TotalSurvivalTime,
+                moveDistance = tierStatistics.MoveDistance,
+
+                attackCount = tierStatistics.AttackCount,
+                skillCount = tierStatistics.SkillCount
+            });
+        }
+
+        return data;
+    }
+
+    private CharacterStatistics RestoreCharacterStatistics(CharacterStatisticsSaveData data)
+    {
+        CharacterStatistics statistics = new()
+        {
+            MatchCount = data.matchCount,
+            WinCount = data.winCount,
+            LoseCount = data.loseCount,
+
+            TotalDamage = data.totalDamage,
+            AttackCount = data.attackCount,
+            SkillCount = data.skillCount,
+
+            MoveDistance = data.moveDistance,
+            TotalSurvivalTime = data.totalSurvivalTime
+        };
+
+        foreach (TierStatisticsSaveData entry in data.tierStatistics)
+        {
+            PlayerTier tier = (PlayerTier)entry.tier;
+
+            if (!statistics.TierStatistics.TryGetValue(tier, out TierStatistics tierStatistics))
+                continue;
+
+            tierStatistics.MatchCount = entry.matchCount;
+            tierStatistics.WinCount = entry.winCount;
+            tierStatistics.LoseCount = entry.loseCount;
+
+            tierStatistics.TotalDamage = entry.totalDamage;
+            tierStatistics.TotalSurvivalTime = entry.totalSurvivalTime;
+            tierStatistics.MoveDistance = entry.moveDistance;
+
+            tierStatistics.AttackCount = entry.attackCount;
+            tierStatistics.SkillCount = entry.skillCount;
+        }
+
+        return statistics;
+    }
+
+    private MatchupStatisticsSaveData CreateMatchupStatisticsSaveData(MatchupStatistics statistics)
+    {
+        MatchupStatisticsSaveData data = new()
+        {
+            matchCount = statistics.MatchCount,
+            winCount = statistics.WinCount
+        };
+
+        foreach (var pair in statistics.TierStatistics)
+        {
+            data.tierStatistics.Add(new TierMatchupStatisticsSaveData
+            {
+                tier = (int)pair.Key,
+                matchCount = pair.Value.MatchCount,
+                winCount = pair.Value.WinCount
+            });
+        }
+
+        return data;
+    }
+
+    private MatchupStatistics RestoreMatchupStatistics(MatchupStatisticsSaveData data)
+    {
+        MatchupStatistics statistics = new()
+        {
+            MatchCount = data.matchCount,
+            WinCount = data.winCount
+        };
+
+        foreach (TierMatchupStatisticsSaveData entry in data.tierStatistics)
+        {
+            PlayerTier tier = (PlayerTier)entry.tier;
+
+            if (!statistics.TierStatistics.TryGetValue(tier, out TierMatchupStatistics tierStatistics))
+                continue;
+
+            tierStatistics.MatchCount = entry.matchCount;
+            tierStatistics.WinCount = entry.winCount;
+        }
+
+        return statistics;
+    }
+
+    public StatisticsManagerSaveData CreateSaveData()
+    {
+        StatisticsManagerSaveData data = new()
+        {
+            hasPastSeasonData = HasPastSeasonData,
+            totalBattles = TotalBattles,
+            pastTotalBattles = PastTotalBattles
+        };
+
+        // 현재 / 과거 캐릭터 통계
+        foreach (var pair in currentStatistics)
+        {
+            data.currentStatistics.Add(new CharacterStatisticsEntrySaveData
+            {
+                characterId = pair.Key,
+                statistics = CreateCharacterStatisticsSaveData(pair.Value)
+            });
+        }
+
+        foreach (var pair in pastStatistics)
+        {
+            data.pastStatistics.Add(new CharacterStatisticsEntrySaveData
+            {
+                characterId = pair.Key,
+                statistics = CreateCharacterStatisticsSaveData(pair.Value)
+            });
+        }
+
+        // 현재 / 과거 상성 통계
+        foreach (var pair in currentMatchDatas)
+        {
+            data.currentMatchDatas.Add(new MatchupStatisticsEntrySaveData
+            {
+                selfCharacterId = pair.Key.Item1,
+                enemyCharacterId = pair.Key.Item2,
+                statistics = CreateMatchupStatisticsSaveData(pair.Value)
+            });
+        }
+
+        foreach (var pair in pastMatchDatas)
+        {
+            data.pastMatchDatas.Add(new MatchupStatisticsEntrySaveData
+            {
+                selfCharacterId = pair.Key.Item1,
+                enemyCharacterId = pair.Key.Item2,
+                statistics = CreateMatchupStatisticsSaveData(pair.Value)
+            });
+        }
+
+        // 시즌별 캐릭터 통계
+        foreach (var characterPair in seasonStatistics)
+        {
+            int characterId = characterPair.Key;
+
+            foreach (var seasonPair in characterPair.Value)
+            {
+                int season = seasonPair.Key;
+
+                foreach (var subSeasonPair in seasonPair.Value)
+                {
+                    data.seasonStatistics.Add(new SeasonStatisticsEntrySaveData
+                    {
+                        characterId = characterId,
+                        season = season,
+                        subSeason = subSeasonPair.Key,
+                        statistics = CreateCharacterStatisticsSaveData(subSeasonPair.Value)
+                    });
+                }
+            }
+        }
+
+        // 시즌별 전투 횟수
+        foreach (var seasonPair in seasonBattleCounts)
+        {
+            foreach (var subSeasonPair in seasonPair.Value)
+            {
+                data.seasonBattleCounts.Add(new SeasonBattleCountSaveData
+                {
+                    season = seasonPair.Key,
+                    subSeason = subSeasonPair.Key,
+                    battleCount = subSeasonPair.Value
+                });
+            }
+        }
+
+        // 시즌별 픽 횟수
+        foreach (var characterPair in seasonPickCounts)
+        {
+            int characterId = characterPair.Key;
+
+            foreach (var seasonPair in characterPair.Value)
+            {
+                foreach (var subSeasonPair in seasonPair.Value)
+                {
+                    data.seasonPickCounts.Add(new SeasonPickCountSaveData
+                    {
+                        characterId = characterId,
+                        season = seasonPair.Key,
+                        subSeason = subSeasonPair.Key,
+                        pickCount = subSeasonPair.Value
+                    });
+                }
+            }
+        }
+
+        return data;
+    }
+
+    public void RestoreSaveData(StatisticsManagerSaveData data)
+    {
+        // 현재 / 과거 캐릭터 통계
+        foreach (CharacterStatisticsEntrySaveData entry in data.currentStatistics)
+        {
+            if (!currentStatistics.ContainsKey(entry.characterId))
+                continue;
+
+            currentStatistics[entry.characterId] =
+                RestoreCharacterStatistics(entry.statistics);
+        }
+
+        foreach (CharacterStatisticsEntrySaveData entry in data.pastStatistics)
+        {
+            if (!pastStatistics.ContainsKey(entry.characterId))
+                continue;
+
+            pastStatistics[entry.characterId] =
+                RestoreCharacterStatistics(entry.statistics);
+        }
+
+        // 현재 / 과거 상성 통계
+        foreach (MatchupStatisticsEntrySaveData entry in data.currentMatchDatas)
+        {
+            var key = (entry.selfCharacterId, entry.enemyCharacterId);
+
+            if (!currentMatchDatas.ContainsKey(key))
+                continue;
+
+            currentMatchDatas[key] =
+                RestoreMatchupStatistics(entry.statistics);
+        }
+
+        foreach (MatchupStatisticsEntrySaveData entry in data.pastMatchDatas)
+        {
+            var key = (entry.selfCharacterId, entry.enemyCharacterId);
+
+            if (!pastMatchDatas.ContainsKey(key))
+                continue;
+
+            pastMatchDatas[key] =
+                RestoreMatchupStatistics(entry.statistics);
+        }
+
+        // 시즌별 캐릭터 통계
+        foreach (SeasonStatisticsEntrySaveData entry in data.seasonStatistics)
+        {
+            if (!seasonStatistics.TryGetValue(entry.characterId, out var seasonData))
+                continue;
+
+            if (!seasonData.TryGetValue(entry.season, out var subSeasonData))
+            {
+                subSeasonData = new Dictionary<int, CharacterStatistics>();
+                seasonData.Add(entry.season, subSeasonData);
+            }
+
+            subSeasonData[entry.subSeason] =
+                RestoreCharacterStatistics(entry.statistics);
+        }
+
+        // 시즌별 전투 횟수
+        foreach (SeasonBattleCountSaveData entry in data.seasonBattleCounts)
+        {
+            if (!seasonBattleCounts.TryGetValue(entry.season, out var battleData))
+            {
+                battleData = new Dictionary<int, int>();
+                seasonBattleCounts.Add(entry.season, battleData);
+            }
+
+            battleData[entry.subSeason] = entry.battleCount;
+        }
+
+        // 시즌별 픽 횟수
+        foreach (SeasonPickCountSaveData entry in data.seasonPickCounts)
+        {
+            if (!seasonPickCounts.TryGetValue(entry.characterId, out var characterData))
+                continue;
+
+            if (!characterData.TryGetValue(entry.season, out var seasonData))
+            {
+                seasonData = new Dictionary<int, int>();
+                characterData.Add(entry.season, seasonData);
+            }
+
+            seasonData[entry.subSeason] = entry.pickCount;
+        }
+
+        HasPastSeasonData = data.hasPastSeasonData;
+        TotalBattles = data.totalBattles;
+        PastTotalBattles = data.pastTotalBattles;
     }
 }
 

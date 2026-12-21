@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class GameManager : MonoBehaviour
@@ -7,6 +8,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private CharacterDatabase characterDatabase;
 
     [SerializeField] private RuntimeCharacterManager runtimeCharacterManager;
+    [SerializeField] private ResourceManager resourceManager;
     [SerializeField] private StatisticsManager statisticsManager;
     [SerializeField] private ResultManager resultManager;
 
@@ -15,7 +17,6 @@ public class GameManager : MonoBehaviour
         Instance = this;
 
         characterDatabase.Initialize();
-        runtimeCharacterManager.Initialize(characterDatabase);
         statisticsManager.Initialize(characterDatabase);
         resultManager.Initialize(characterDatabase);
 
@@ -23,9 +24,22 @@ public class GameManager : MonoBehaviour
         Application.targetFrameRate = 60;
     }
 
-    void Start()
+    private IEnumerator Start()
     {
+        yield return null;
 
+        bool hasSaveData = SaveManager.Instance.LoadGame();
+
+        if (hasSaveData)
+        {
+           //SeasonManager.Instance.ResumeGame();
+        }
+        else
+        {
+            runtimeCharacterManager.Initialize(characterDatabase);
+            resourceManager.SetStartResource(50f, 300, 1000);
+            SeasonManager.Instance.StartSeason();
+        }
     }
 
     void OnApplicationFocus(bool focus)

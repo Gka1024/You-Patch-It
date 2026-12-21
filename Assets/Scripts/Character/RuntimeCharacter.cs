@@ -59,6 +59,40 @@ public class RuntimeCharacter
             stat.Reset();
         }
     }
+
+    public RuntimeCharacterSaveData CreateSaveData()
+    {
+        RuntimeCharacterSaveData data = new RuntimeCharacterSaveData
+        {
+            characterId = OriginCharacter.id
+        };
+
+        foreach (var pair in Stats)
+        {
+            data.stats.Add(new CharacterStatSaveData
+            {
+                statType = (int)pair.Key,
+                value = pair.Value.CurrentValue
+            });
+        }
+
+        return data;
+    }
+
+    public void RestoreStats(List<CharacterStatSaveData> data)
+    {
+        foreach (CharacterStatSaveData entry in data)
+        {
+            CharacterStatType statType = (CharacterStatType)entry.statType;
+
+            if (!Stats.TryGetValue(statType, out RuntimeStat stat))
+                continue;
+
+            stat.SetValue(entry.value);
+        }
+
+        OnStatChanged?.Invoke();
+    }
 }
 
 public class RuntimeCharacterSnapshot
@@ -73,5 +107,10 @@ public class RuntimeCharacterSnapshot
         {
             Stats.Add(pair.Key, pair.Value.CreateSnapshot());
         }
+    }
+
+    public RuntimeCharacterSnapshot()
+    {
+        Stats = new();
     }
 }

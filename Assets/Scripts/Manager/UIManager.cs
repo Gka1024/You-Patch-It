@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -44,6 +45,13 @@ public class UIManager : MonoBehaviour
         inspectorUI.Showcharacter(character);
         skillDescriptionUI.Initialize(character.OriginCharacter, roleSymbols[character.OriginCharacter.role]);
         previewUI.SetCharacter(character.OriginCharacter);
+        if(appWindow.TryGetValue(AppType.Stats, out var window))
+        {
+            if(!window.isActiveAndEnabled)
+            {
+                windowManager.OpenApplication(AppType.Stats);
+            }
+        }
     }
 
     public void OnClickSeasonReportItem(RuntimeCharacter character)

@@ -1,12 +1,19 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
+using UnityEditor.Overlays;
 using UnityEngine;
 
 public class SaveManager : MonoBehaviour
 {
     public static SaveManager Instance { get; private set; }
 
-    private string savePath;
+    [SerializeField] private Transform saveItemContainer;
+    [SerializeField] private SaveItemUI saveItemPrefab;
+
+    [SerializeField] private Dictionary<string, GameSaveData> saveDatas = new();
+
+    private string saveDirectory;
 
     private void Awake()
     {
@@ -17,55 +24,66 @@ public class SaveManager : MonoBehaviour
         }
 
         Instance = this;
-        savePath = Path.Combine(Application.persistentDataPath, "save.json");
+
+        saveDirectory = Path.Combine(
+            Application.persistentDataPath,
+            "Saves"
+        );
+
+        Directory.CreateDirectory(saveDirectory);
     }
 
     public void SaveGame()
     {
         GameSaveData data = CreateSaveData();
 
+        string saveId = Guid.NewGuid().ToString();
+
+        saveDatas.Add(saveId, data);
+
         string json = JsonUtility.ToJson(data, true);
+        string path = GetSavePath(saveId);
 
         try
         {
-            File.WriteAllText(savePath, json);
-            Debug.Log($"게임 저장 완료: {savePath}");
+            File.WriteAllText(path, json);
+
+            CreateSaveItem(data, saveId);
         }
         catch (Exception e)
         {
+            saveDatas.Remove(saveId);
             Debug.LogError($"게임 저장 실패: {e.Message}");
         }
     }
 
-    public bool LoadGame()
+    public bool LoadGame(string saveId)
     {
-        if (!File.Exists(savePath))
+        if (!saveDatas.TryGetValue(saveId, out GameSaveData data))
         {
-            Debug.Log("저장 데이터가 없습니다.");
+           return false;
+        }
+
+        return LoadGame(data);
+    }
+
+    public bool LoadGame(GameSaveData data)
+    {
+        if (data == null)
+        {
+            Debug.LogError("저장 데이터를 읽을 수 없습니다.");
             return false;
         }
 
-        try
-        {
-            string json = File.ReadAllText(savePath);
-            GameSaveData data = JsonUtility.FromJson<GameSaveData>(json);
+        RestoreSaveData(data);
 
-            if (data == null)
-            {
-                Debug.LogError("저장 데이터를 읽을 수 없습니다.");
-                return false;
-            }
+        Debug.Log("게임 불러오기 완료.");
+        return true;
+    }
 
-            RestoreSaveData(data);
-
-            Debug.Log("게임 불러오기 완료.");
-            return true;
-        }
-        catch (Exception e)
-        {
-            Debug.LogError($"게임 불러오기 실패: {e.Message}");
-            return false;
-        }
+    private string GetSavePath(string saveId)
+    {
+        return Path.Combine(saveDirectory, $"save_{saveId}.json");
     }
 
     private GameSaveData CreateSaveData()
@@ -87,35 +105,97 @@ public class SaveManager : MonoBehaviour
 
     private void RestoreSaveData(GameSaveData data)
     {
-        // 캐릭터 데이터 복원
         RuntimeCharacterManager.Instance.RestoreSaveData(data.runtimeCharacterData);
 
-        // 해금 데이터 복원
         UnlockManager.Instance.RestoreSaveData(data.unlockData);
 
-        // 플레이어 데이터 복원
         PlayerManager.Instance.RestoreSaveData(
             data.playerData,
             RuntimeCharacterManager.Instance
         );
 
-        // 캐릭터 선호도 복원
         PickManager.Instance.RestoreSaveData(
             data.pickData,
             RuntimeCharacterManager.Instance
         );
 
-        // 패치 기록 복원
         PatchHistoryManager.Instance.RestoreSaveData(
             data.patchHistoryData,
             RuntimeCharacterManager.Instance
         );
 
-        // 자원 및 통계 복원
         ResourceManager.Instance.RestoreSaveData(data.resourceData);
         StatisticsManager.Instance.RestoreSaveData(data.statisticsData);
 
-        // 시즌 데이터 복원
         SeasonManager.Instance.RestoreSaveData(data.seasonData);
+    }
+
+    private void CreateSaveItem(GameSaveData data, string saveId)
+    {
+        SaveItemUI item = Instantiate(
+            saveItemPrefab,
+            saveItemContainer
+        );
+
+        item.Init(data, saveId);
+    }
+
+    public void DeleteSave(string saveId)
+    {
+        string path = GetSavePath(saveId);
+
+        if (!File.Exists(path))
+            return;
+
+        try
+        {
+            File.Delete(path);
+            Debug.Log($"세이브 삭제 완료: {saveId}");
+        }
+        catch (Exception e)
+        {
+            Debug.LogError($"세이브 삭제 실패: {e.Message}");
+        }
+    }
+
+    public void RefreshSaveList()
+    {
+        // 기존 UI 제거
+        foreach (Transform child in saveItemContainer)
+        {
+            Destroy(child.gameObject);
+        }
+
+        // 저장 파일 검색
+        string[] saveFiles = Directory.GetFiles(
+            saveDirectory,
+            "save_*.json"
+        );
+
+        foreach (string path in saveFiles)
+        {
+            try
+            {
+                string json = File.ReadAllText(path);
+
+                GameSaveData data =
+                    JsonUtility.FromJson<GameSaveData>(json);
+
+                if (data == null)
+                    continue;
+
+                string saveId = Path.GetFileNameWithoutExtension(path)
+                    .Replace("save_", "");
+
+                CreateSaveItem(data, saveId);
+                saveDatas.Add(saveId, data);
+            }
+            catch (System.Exception e)
+            {
+                Debug.LogError(
+                    $"세이브 파일 읽기 실패: {path}\n{e.Message}"
+                );
+            }
+        }
     }
 }

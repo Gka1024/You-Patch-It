@@ -499,6 +499,28 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: Gauge & Arrow_17
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 155
+        width: 26
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 2, y: 2, z: 2, w: 2}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 58781664700b41d45aa879c37de63b18
+      internalID: 1574547320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
@@ -524,6 +546,8 @@ TextureImporter:
       Gauge & Arrow_14: 1857200608
       Gauge & Arrow_15: 770176817
       Gauge & Arrow_16: 1942891867
+      Gauge & Arrow_17: 1574547320
+      Gauge & Arrow_18: 507691100
       Gauge & Arrow_2: 1473976557
       Gauge & Arrow_3: -1278466826
       Gauge & Arrow_4: -1309071113

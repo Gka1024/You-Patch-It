@@ -48,7 +48,7 @@ public class WindowManager : MonoBehaviour
         OpenTaskBarButton(appType);
     }
 
-    public void OpenWindow(AppType appType)
+    private void OpenWindow(AppType appType)
     {
         Debug.Log("[WindowManager] OpenApplication");
 
@@ -65,7 +65,7 @@ public class WindowManager : MonoBehaviour
         app.Focus();
     }
 
-    public void OpenTaskBarButton(AppType appType)
+    private void OpenTaskBarButton(AppType appType)
     {
         TaskbarIcon icon = taskbarIconDictionary[appType];
 

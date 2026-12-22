@@ -49,14 +49,20 @@ public class StartMenu : MonoBehaviour
 
     public void Open()
     {
-        isMenuOpen = true;
-        menuAnimator.SetTrigger(OpenHash);
+        if (!isMenuOpen)
+        {
+            isMenuOpen = true;
+            menuAnimator.SetTrigger(OpenHash);
+        }
     }
 
     public void Close()
     {
-        isMenuOpen = false;
-        menuAnimator.SetTrigger(CloseHash);
+        if (isMenuOpen)
+        {
+            isMenuOpen = false;
+            menuAnimator.SetTrigger(CloseHash);
+        }
     }
 
     public void RefreshContent()

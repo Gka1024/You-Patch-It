@@ -1,6 +1,6 @@
+
 using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
 public class Tooltip : MonoBehaviour
 {
@@ -10,7 +10,9 @@ public class Tooltip : MonoBehaviour
     [SerializeField] private RectTransform targetRect;
 
     [Header("Size")]
-    [SerializeField] private Vector2 padding = new Vector2(2f, 2f);
+    [SerializeField] private Vector2 padding = new Vector2(16f, 10f);
+    [SerializeField] private float maxContentWidth = 320f;
+    [SerializeField] private float verticalSpacing = 5f;
 
     [Header("Position")]
     [SerializeField] private Vector2 offset = new Vector2(20f, -20f);
@@ -26,6 +28,7 @@ public class Tooltip : MonoBehaviour
 
         rootCanvas = GetComponentInParent<Canvas>().rootCanvas;
         canvasRectTransform = rootCanvas.GetComponent<RectTransform>();
+
     }
 
     public void Initialize(string title, string desc)
@@ -47,19 +50,31 @@ public class Tooltip : MonoBehaviour
 
     private void ResizeBox()
     {
-        titleText.ForceMeshUpdate();
-        tooltipText.ForceMeshUpdate();
+        // 텍스트의 자연스러운 너비 측정
+        Vector2 titleSize = titleText.GetPreferredValues();
+        Vector2 descSize = tooltipText.GetPreferredValues();
 
-        Vector2 titleSize = titleText.GetRenderedValues(false);
-        Vector2 descSize = tooltipText.GetRenderedValues(false);
-
-        float width = Mathf.Max(titleSize.x, descSize.x);
-        float height = titleSize.y + descSize.y;
-
-        targetRect.sizeDelta = new Vector2(
-            width + padding.x,
-            height + padding.y
+        // 최대 너비 제한
+        float contentWidth = Mathf.Min(
+            Mathf.Max(titleSize.x, descSize.x),
+            maxContentWidth
         );
+
+        // 텍스트 너비를 부모 너비에 맞춤
+        float finalWidth = contentWidth + padding.x;
+
+        // 변경된 너비를 기준으로 실제 텍스트 높이 계산
+        Vector2 finalTitleSize = titleText.GetPreferredValues(finalWidth, 0f);
+        Vector2 finalDescSize = tooltipText.GetPreferredValues(finalWidth, 0f);
+
+        // 최종 툴팁 크기
+        float finalHeight = finalTitleSize.y
+                          + finalDescSize.y
+                          + verticalSpacing
+                          + padding.y;
+
+        targetRect.sizeDelta = new Vector2(finalWidth, finalHeight);
+
     }
 
     public void SetPosition(Vector2 screenPosition)

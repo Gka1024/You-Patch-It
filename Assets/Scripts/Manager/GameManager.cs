@@ -26,20 +26,12 @@ public class GameManager : MonoBehaviour
 
     private IEnumerator Start()
     {
+        runtimeCharacterManager.Initialize(characterDatabase);
+        resourceManager.SetStartResource(50f, 300, 1000);
+        SeasonManager.Instance.StartSeason();
+        SaveManager.Instance.RefreshSaveList();
+
         yield return null;
-
-        bool hasSaveData = SaveManager.Instance.LoadGame();
-
-        if (hasSaveData)
-        {
-           //SeasonManager.Instance.ResumeGame();
-        }
-        else
-        {
-            runtimeCharacterManager.Initialize(characterDatabase);
-            resourceManager.SetStartResource(50f, 300, 1000);
-            SeasonManager.Instance.StartSeason();
-        }
     }
 
     void OnApplicationFocus(bool focus)

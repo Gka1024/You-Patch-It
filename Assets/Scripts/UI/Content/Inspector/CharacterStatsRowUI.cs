@@ -2,9 +2,9 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class InspectorRowUI : MonoBehaviour
+public class CharacterStatsRowUI : MonoBehaviour
 {
-    private InspectorUI inspectorUI;
+    private CharacterStatsUI inspectorUI;
 
     [Header("Stat")]
     [SerializeField] private CharacterStatType statType;
@@ -25,8 +25,8 @@ public class InspectorRowUI : MonoBehaviour
 
     [SerializeField] private TMP_Text afterValue;
 
-    [SerializeField] private InspectorLongPressButton minusButton;
-    [SerializeField] private InspectorLongPressButton plusButton;
+    [SerializeField] private StatsLongPressButton minusButton;
+    [SerializeField] private StatsLongPressButton plusButton;
 
     private void Awake()
     {
@@ -34,7 +34,7 @@ public class InspectorRowUI : MonoBehaviour
         plusButton.onClick += PlusClick;
     }
 
-    public void Initialize(InspectorUI inspectorUI, RuntimeCharacter character)
+    public void Initialize(CharacterStatsUI inspectorUI, RuntimeCharacter character)
     {
         this.inspectorUI = inspectorUI;
 

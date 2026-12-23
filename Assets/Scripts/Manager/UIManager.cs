@@ -16,7 +16,7 @@ public class UIManager : MonoBehaviour
 
     public CharacterTableUI characterTableUI;
     public BottomSkillDescriptionUI skillDescriptionUI;
-    public InspectorUI inspectorUI;
+    public CharacterStatsUI inspectorUI;
     public CharacterPreviewUI previewUI;
     public CharacterWinRateGraphUI winRateGraphUI;
     public UnlockUI upgradeUI;
@@ -87,6 +87,11 @@ public class UIManager : MonoBehaviour
 
     }
 
+    public void OpenPatchNote()
+    {
+        windowManager.OpenApplication(AppType.Patchnote);
+    }
+
     public void RegisterPatch(PatchRecord record)
     {
         patchAlertUI.RegisterPatch(record);
@@ -114,7 +119,10 @@ public class UIManager : MonoBehaviour
         tooltipOverlay.SetActive(false);
     }
 
-
+    public void OnClickMailAlert()
+    {
+        windowManager.OpenApplication(AppType.Mail);
+    }
 
 }
 

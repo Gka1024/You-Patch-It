@@ -5,7 +5,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class InspectorCombatAnalysisUI : MonoBehaviour
+public class StatsCombatAnalysisUI : MonoBehaviour
 {
     private List<RuntimeCharacter> characters;
 

@@ -3,9 +3,9 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class InspectorUI : MonoBehaviour
+public class CharacterStatsUI : MonoBehaviour
 {
-    public static InspectorUI Instance;
+    public static CharacterStatsUI Instance;
 
     private RuntimeCharacter currentCharacter;
 
@@ -171,7 +171,7 @@ public class InspectorUI : MonoBehaviour
 
         foreach (GameObject row in StatRows)
         {
-            InspectorRowUI rowUI = row.GetComponent<InspectorRowUI>();
+            CharacterStatsRowUI rowUI = row.GetComponent<CharacterStatsRowUI>();
 
             rowUI.Initialize(this, currentCharacter);
 
@@ -231,13 +231,13 @@ public class InspectorUI : MonoBehaviour
     {
         foreach (GameObject row in AnalysisRows)
         {
-            row.GetComponent<InspectorStatisticRowUI>().Initialize(currentCharacter);
+            row.GetComponent<StatsStatisticsRowUI>().Initialize(currentCharacter);
         }
     }
 
     private void InitializeWinrate()
     {
-        Winrate.GetComponent<InspectorCombatAnalysisUI>().Initialize(currentCharacter);
+        Winrate.GetComponent<StatsCombatAnalysisUI>().Initialize(currentCharacter);
     }
 
     // ==============================
@@ -246,10 +246,7 @@ public class InspectorUI : MonoBehaviour
 
     private void ShowPatchReason()
     {
-        if (currentCharacter == null)
-            return;
-
-        PatchReasonUI.SetActive(true);
+        UIManager.Instance.OpenPatchNote();
     }
 
     public void CheckDelta()
@@ -258,7 +255,7 @@ public class InspectorUI : MonoBehaviour
 
         foreach (GameObject row in StatRows)
         {
-            InspectorRowUI rowUI = row.GetComponent<InspectorRowUI>();
+            CharacterStatsRowUI rowUI = row.GetComponent<CharacterStatsRowUI>();
 
             if (rowUI.HasChange())
                 currentCharacterPatches.Add(rowUI.GetPatch());

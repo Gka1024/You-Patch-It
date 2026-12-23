@@ -26,16 +26,14 @@ public class SeasonManager : MonoBehaviour
 
     public int CurrentSeason { get; private set; } = 1;
     public int CurrentSubSeason { get; private set; } = 1;
-    public SeasonState CurrentState { get; private set; }
+    [SerializeField] private SeasonState currentState;
+    public SeasonState CurrentState => currentState;
 
     public int DisplaySeason { get; private set; } = 1;
     public int DisplaySubSeason { get; private set; } = 1;
 
     public int SeasonSeed { get; private set; }
     private System.Random seasonRandom;
-
-    private bool isSeasonFinished;
-    public bool IsSeasonFinished => isSeasonFinished;
 
     public event System.Action OnSeasonEnd;
 
@@ -127,23 +125,10 @@ public class SeasonManager : MonoBehaviour
 
     public void NextSeason()
     {
-        if (!isSeasonFinished)
-            return;
-
-        isSeasonFinished = false;
         CurrentSeason++;
         CurrentSubSeason = 1;
 
         StartSeason();
-    }
-
-    public void CheckSeasonFinished()
-    {
-        if (!isSeasonFinished)
-            return;
-
-        NextSeason();
-        //UIManager.Instance.dashBoardUI.SetSeasonFinish(false);
     }
 
     //====================================================
@@ -201,7 +186,7 @@ public class SeasonManager : MonoBehaviour
 
     private void ChangeState(SeasonState state)
     {
-        CurrentState = state;
+        currentState = state;
 
         Debug.Log($"State : {state}");
 
@@ -266,16 +251,14 @@ public class SeasonManager : MonoBehaviour
                 break;
 
             case SeasonState.End:
-                isSeasonFinished = true;
-
                 PlayerManager.Instance.UpdatePlayerCount(seasonRandom);
-
                 OnSeasonEnd?.Invoke();
-
                 GoalManager.Instance.ChangeGoals();
                 //UIManager.Instance.dashBoardUI.SetSeasonFinish(true);
                 UIManager.Instance.OpenSeasonReport();
                 UIManager.Instance.seasonReportUI.Initialize(CurrentSeason);
+                SaveOnSeasonEnd();
+                NextSeason();
                 break;
         }
     }
@@ -331,6 +314,11 @@ public class SeasonManager : MonoBehaviour
 
     // Save
 
+    private void SaveOnSeasonEnd()
+    {
+        SaveManager.Instance.SaveGame();
+    }
+
     public SeasonManagerSaveData CreateSaveData()
     {
         return new SeasonManagerSaveData
@@ -343,8 +331,7 @@ public class SeasonManager : MonoBehaviour
 
             seasonSeed = SeasonSeed,
 
-            currentState = (int)CurrentState,
-            isSeasonFinished = isSeasonFinished
+            currentState = (int)currentState,
         };
     }
 
@@ -358,8 +345,7 @@ public class SeasonManager : MonoBehaviour
 
         SeasonSeed = data.seasonSeed;
 
-        CurrentState = (SeasonState)data.currentState;
-        isSeasonFinished = data.isSeasonFinished;
+        currentState = (SeasonState)data.currentState;
 
         players = PlayerManager.Instance.GetPlayers().ToList();
 

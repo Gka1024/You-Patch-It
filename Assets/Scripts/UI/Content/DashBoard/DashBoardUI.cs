@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 
 public class DashBoardUI : MonoBehaviour
-{
+{ // 더 이상 사용하지 않는 레거시 코드입니다. 
     [SerializeField] private Button CharacterButton;
     [SerializeField] private Button PatchNoteButton;
     [SerializeField] private Button GraphButton;
@@ -68,7 +68,6 @@ public class DashBoardUI : MonoBehaviour
         if (!isSeasonFinished)
             return;
 
-        SeasonManager.Instance.CheckSeasonFinished();
         isSeasonFinished = false;
     }
 

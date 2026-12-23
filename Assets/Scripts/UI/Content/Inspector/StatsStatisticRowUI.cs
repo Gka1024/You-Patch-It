@@ -3,7 +3,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class InspectorStatisticRowUI : MonoBehaviour
+public class StatsStatisticsRowUI : MonoBehaviour
 {
     [Header("Stat")]
     [SerializeField] private AnalysisItem analysisItem;

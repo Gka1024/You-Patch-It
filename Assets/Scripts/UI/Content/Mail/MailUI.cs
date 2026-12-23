@@ -27,7 +27,7 @@ public class MailUI : MonoBehaviour
         mailTitle.SetText(data.title);
         mailSender.SetText(data.sender);
         mailDescription.SetText(data.description);
-        MailManager.Instance.UpdateMailAlert();
+        MailManager.Instance.UpdateMailRedAlert();
     }
 
 }

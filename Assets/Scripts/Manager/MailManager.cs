@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -9,6 +10,11 @@ public class MailManager : MonoBehaviour
 
     [SerializeField] private MailUI mailUI;
     [SerializeField] private MailIconUI mailIcon;
+    [SerializeField] private Animator mailAlertAnimator;
+    private bool isMailAlertOpen;
+
+    private static readonly int OpenHash = Animator.StringToHash("MailOpen");
+    private static readonly int CloseHash = Animator.StringToHash("MailClose");
 
     private int nextMailId;
 
@@ -28,7 +34,8 @@ public class MailManager : MonoBehaviour
         mails.Add(mailData);
         mailUI.AddMail(mailData);
 
-        UpdateMailAlert();
+        UpdateMailRedAlert();
+        OpenMailAlert();
     }
 
     public void SendTempMail()
@@ -44,12 +51,49 @@ public class MailManager : MonoBehaviour
         SendMail(data);
     }
 
-    public void UpdateMailAlert()
+    public void UpdateMailRedAlert()
     {
         bool hasUnreadMail = mails.Exists(mail => !mail.isRead);
 
         mailIcon.SetAlert(hasUnreadMail);
     }
+
+    public void OpenMailAlert()
+    {
+        StartCoroutine(AlertOpenCoroutine());
+    }
+
+    private IEnumerator AlertOpenCoroutine()
+    {
+        isMailAlertOpen = true;
+        mailAlertAnimator.SetTrigger(OpenHash);
+
+        yield return new WaitForSeconds(5f);
+
+        if (isMailAlertOpen)
+        {
+            isMailAlertOpen = false;
+            mailAlertAnimator.SetTrigger(CloseHash);
+        }
+
+        yield return null;
+    }
+
+    public void CloseAlertInstantly()
+    {
+        if (isMailAlertOpen)
+        {
+            isMailAlertOpen = false;
+            mailAlertAnimator.SetTrigger(CloseHash);
+        }
+    }
+
+    public void OpenMailWindow()
+    {
+        UIManager.Instance.OnClickMailAlert();
+        CloseAlertInstantly();
+    }
+
 }
 
 public enum MailType

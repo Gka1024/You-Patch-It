@@ -53,11 +53,6 @@ public class PatchManager : MonoBehaviour
 
     public void ConfirmPatch()
     {
-        if (SeasonManager.Instance.IsSeasonFinished)
-        {
-            return;
-        }
-
         Debug.Log($"isGoalSet : {GoalManager.Instance.IsGoalSet} | isGoalAvailable : {GoalManager.Instance.IsGoalAvailable}");
 
         if (!GoalManager.Instance.IsGoalSet && GoalManager.Instance.IsGoalAvailable)

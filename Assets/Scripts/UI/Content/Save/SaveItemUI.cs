@@ -25,7 +25,7 @@ public class SaveItemUI : MonoBehaviour
         saveId = id;
 
         autoSaveSeason.text = $"{data.seasonData.currentSeason} - {data.seasonData.currentSubSeason}";
-        savedTrust.text = $"신뢰도 : {data.resourceData.trust} %";
+        savedTrust.text = $"신뢰도 : {data.resourceData.trust:F1} %";
     }
 
     private void LoadSelf()

@@ -84,7 +84,7 @@ public class UIManager : MonoBehaviour
 
     public void OpenSeasonReport()
     {
-
+        windowManager.OpenApplication(AppType.Report);
     }
 
     public void OpenPatchNote()

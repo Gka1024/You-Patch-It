@@ -21,8 +21,11 @@ public class AudioManager : MonoBehaviour
     private float masterVolume = 1f;
     private bool isMuted;
 
-    [SerializeField] private List<AudioClip> SoundList;
-    private Dictionary<int, AudioClip> SoundDictionary = new();
+    [Header("Sound List")]
+    [SerializeField] private AudioList audioList;
+
+    private Dictionary<int, AudioClip> UIDictionary = new();
+    private Dictionary<int, AudioClip> SFXDictionary = new();
 
     private void Awake()
     {
@@ -35,16 +38,13 @@ public class AudioManager : MonoBehaviour
         Instance = this;
         DontDestroyOnLoad(gameObject);
         PlayBGM(backGroundMusic);
-
-        RegisterSoundList();
+        UIDictionary = audioList.GetUISoundDictionary();
+        SFXDictionary = audioList.GetSFXSoundDictionary();
     }
 
-    private void RegisterSoundList()
+    public void RegisterSoundDictionary(Dictionary<int, AudioClip> dictionary)
     {
-        for (int i = 0; i < SoundList.Count; i++)
-        {
-            SoundDictionary.Add(i, SoundList[i]);
-        }
+        UIDictionary = dictionary;
     }
 
     public void SetMasterVolume(float volume)
@@ -97,6 +97,14 @@ public class AudioManager : MonoBehaviour
         bgmSource.Play();
     }
 
+    public void PlaySFX(int id)
+    {
+        if (SFXDictionary.TryGetValue(id, out var sound))
+        {
+            PlaySFX(sound);
+        }
+    }
+
     public void PlaySFX(AudioClip clip)
     {
         if (clip == null)
@@ -107,9 +115,8 @@ public class AudioManager : MonoBehaviour
 
     public void PlayUI(int id)
     {
-        if (SoundDictionary.TryGetValue(id, out var sound))
+        if (UIDictionary.TryGetValue(id, out var sound))
         {
-            Debug.Log(id);
             PlayUI(sound);
         }
     }

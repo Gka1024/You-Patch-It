@@ -16,6 +16,8 @@ public class MailManager : MonoBehaviour
     private static readonly int OpenHash = Animator.StringToHash("MailOpen");
     private static readonly int CloseHash = Animator.StringToHash("MailClose");
 
+    private const int MAIL_SFX = 4;
+
     private int nextMailId;
 
     void Awake()
@@ -35,6 +37,7 @@ public class MailManager : MonoBehaviour
         mailUI.AddMail(mailData);
 
         UpdateMailRedAlert();
+        AudioManager.Instance.PlaySFX(MAIL_SFX);
         OpenMailAlert();
     }
 

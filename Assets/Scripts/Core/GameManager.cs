@@ -34,6 +34,11 @@ public class GameManager : MonoBehaviour
         yield return null;
     }
 
+    public void PlayGame()
+    {
+        PrologueManager.Instance.StartPrologue();
+    }
+
     void OnApplicationFocus(bool focus)
     {
         Application.targetFrameRate = focus ? 60 : 15;

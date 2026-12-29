@@ -4,22 +4,23 @@ using UnityEngine.UI;
 public class TitleUI : MonoBehaviour
 {
     public Button StartButton;
-    public Button InstructionButton;
-    public Button ResolutionButton;
+    public Button LoadButton;
+    public Button SettingsButton;
+    public Button QuitButton;
 
     public GameObject InstructionObject;
     public GameObject ResolutionSetting;
 
     void Awake()
     {
-        StartButton.onClick.AddListener(DestroyThis);
-        InstructionButton.onClick.AddListener(ShowInstruction);
-        ResolutionButton.onClick.AddListener(ShowResolutionSetting);
+        StartButton.onClick.AddListener(StartGame);
     }
 
-    private void DestroyThis()
+    private void StartGame()
     {
-        Destroy(gameObject);
+        Debug.Log("!@#");
+        GameManager.Instance.PlayGame();
+        gameObject.SetActive(false);
     }
 
     private void ShowInstruction()

@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc2e0b33f379d1e46804b1dcfeea5822, type: 3}
+  m_Name: SuccessMail
+  m_EditorClassIdentifier: Assembly-CSharp::MailData
+  mailId: 1
+  mailType: 1
+  sender: "MR_\uCC44\uC6A9 \uB2F4\uB2F9\uC790"
+  title: "\uCC44\uC6A9 \uACB0\uACFC \uC548\uB0B4"
+  description: "\uC548\uB155\uD558\uC138\uC694. Mixup Rivals \uAC1C\uBC1C\uD300\uC785\uB2C8\uB2E4.\n\n\uBA3C\uC800 \uBC14\uC058\uC2E0 \uC640\uC911\uC5D0\uB3C4 \uBA74\uC811\uC5D0 \uCC38\uC11D\uD574 \uC8FC\uC154\uC11C \uAC10\uC0AC\uD569\uB2C8\uB2E4.\n\n\uB0B4\uBD80 \uAC80\uD1A0 \uACB0\uACFC, \uADC0\uD558\uB97C \uBC38\uB7F0\uC2A4 \uB2F4\uB2F9\uC790\uB85C \uCC44\uC6A9\uD558\uAE30\uB85C \uACB0\uC815\uD588\uC2B5\uB2C8\uB2E4.\n\n\uB2F4\uB2F9 \uC5C5\uBB34 \uBC0F \uC5C5\uBB34 \uAC00\uC774\uB4DC\uB294 \uC544\uB798 \uB0B4\uC6A9\uC744 \uD655\uC778\uD558\uC2DC\uAE38 \uBC14\uB78D\uB2C8\uB2E4.\n\n\uB2F4\uB2F9 \uC5C5\uBB34: \uCE90\uB9AD\uD130 \uBC38\uB7F0\uC2A4 \uC870\uC815 \uBC0F \uAC8C\uC784 \uB370\uC774\uD130 \uBD84\uC11D\n\uC8FC\uC694 \uC5C5\uBB34: \uCE90\uB9AD\uD130 \uC131\uB2A5 \uC870\uC815, \uD328\uCE58 \uBC29\uD5A5 \uC218\uB9BD, \uC2DC\uC98C\uBCC4 \uBC38\uB7F0\uC2A4 \uAD00\uB9AC\n\n<link=tutorial><u>MixupRivals_\uCE90\uB9AD\uD130_\uC870\uC815_\uAC00\uC774\uB4DC.docs</u></link>\n\n\uC55E\uC73C\uB85C \uD568\uAED8\uD558\uAC8C \uB418\uC5B4 \uAE30\uC069\uB2C8\uB2E4.\n\nMixup Rivals \uAC1C\uBC1C\uD300 \uB4DC\uB9BC."
+  relatedSeasonId: 0
+  isRead: 1

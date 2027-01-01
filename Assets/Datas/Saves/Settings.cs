@@ -23,6 +23,18 @@ public class GameSettings
         public bool isFullScreen = true;
     }
 
+    [System.Serializable]
+    public class UISettings
+    {
+        public bool showTooltip = true;
+        public bool showConfirmPopup = true;
+        public bool showSeasonReport = true;
+        public bool showMailAlarm = true;
+
+        public bool enableEscClose = true;
+    }
+
     public AudioSettings audio = new();
     public DisplaySettings display = new();
+    public UISettings ui = new();
 }

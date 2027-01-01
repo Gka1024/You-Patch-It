@@ -26,6 +26,7 @@ public class AudioManager : MonoBehaviour
 
     private Dictionary<int, AudioClip> UIDictionary = new();
     private Dictionary<int, AudioClip> SFXDictionary = new();
+    private Dictionary<int, AudioClip> TypeDictionary = new();
 
     private void Awake()
     {
@@ -40,6 +41,7 @@ public class AudioManager : MonoBehaviour
         PlayBGM(backGroundMusic);
         UIDictionary = audioList.GetUISoundDictionary();
         SFXDictionary = audioList.GetSFXSoundDictionary();
+        TypeDictionary = audioList.GetTypeSoundDictionary();
     }
 
     public void RegisterSoundDictionary(Dictionary<int, AudioClip> dictionary)
@@ -127,6 +129,15 @@ public class AudioManager : MonoBehaviour
             return;
 
         uiSource.PlayOneShot(clip);
+    }
+
+    public void PlayType()
+    {
+        int id = UnityEngine.Random.Range(0, TypeDictionary.Count);
+        if (TypeDictionary.TryGetValue(id, out AudioClip clip))
+        {
+            PlaySFX(clip);
+        }
     }
 
     public void StopBGM()

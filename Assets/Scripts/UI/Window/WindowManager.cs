@@ -13,6 +13,11 @@ public class WindowManager : MonoBehaviour
 
     private ApplicationWindow focusWindow;
 
+    private bool isRestricted = false;
+    private AppType restrictType;
+
+    public event System.Action OnWindowOpen;
+
     void Awake()
     {
         Instance = this;
@@ -44,8 +49,14 @@ public class WindowManager : MonoBehaviour
 
     public void OpenApplication(AppType appType)
     {
-        OpenWindow(appType);
-        OpenTaskBarButton(appType);
+        if (!isRestricted || restrictType == appType)
+        {
+            OpenWindow(appType);
+            OpenTaskBarButton(appType);
+            isRestricted = false;
+            OnWindowOpen?.Invoke();
+        }
+
     }
 
     private void OpenWindow(AppType appType)
@@ -113,7 +124,16 @@ public class WindowManager : MonoBehaviour
 
     public void CloseFocusedWindow()
     {
-        focusWindow.Close();
+        if (SettingsManager.Instance.Settings.ui.enableEscClose)
+        {
+            focusWindow.Close();
+        }
+    }
+
+    public void RestrictOpen(AppType type)
+    {
+        isRestricted = true;
+        restrictType = type;
     }
 
 }

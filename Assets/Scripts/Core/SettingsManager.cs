@@ -105,7 +105,34 @@ public class SettingsManager : MonoBehaviour
         AudioManager.Instance?.SetMuted(muted);
     }
 
+    // ==== UISettings
+
+    public void SetShowTooltip(bool value)
+    {
+        Settings.ui.showTooltip = value;
+    }
+
+    public void SetShowConfirmPopup(bool value)
+    {
+        Settings.ui.showConfirmPopup = value;
+    }
+
+    public void SetShowSeasonReport(bool value)
+    {
+        Settings.ui.showSeasonReport = value;
+    }
+
+    public void SetShowMailAlarm(bool value)
+    {
+        Settings.ui.showMailAlarm = value;
+    }
+
+    public void SetEnableEscClose(bool value)
+    {
+        Settings.ui.enableEscClose = value;
+    }
+
     // ==== Save
 
-    
+
 }

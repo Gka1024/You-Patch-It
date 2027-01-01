@@ -47,7 +47,10 @@ public class EncounterManager : MonoBehaviour
             ApplyResource(resource);
         }
 
-        warningPopup.OpenEncounter(encounter);
+        if (SettingsManager.Instance.Settings.ui.showConfirmPopup)
+        {
+            warningPopup.OpenEncounter(encounter);
+        }
     }
 
     private void ApplyResource(EncounterResource resource)

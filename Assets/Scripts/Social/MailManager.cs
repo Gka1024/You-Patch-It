@@ -35,6 +35,7 @@ public class MailManager : MonoBehaviour
 
         mails.Add(mailData);
         mailUI.AddMail(mailData);
+        mailData.isRead = false;
 
         UpdateMailRedAlert();
         AudioManager.Instance.PlaySFX(MAIL_SFX);
@@ -63,7 +64,10 @@ public class MailManager : MonoBehaviour
 
     public void OpenMailAlert()
     {
-        StartCoroutine(AlertOpenCoroutine());
+        if (SettingsManager.Instance.Settings.ui.showMailAlarm)
+        {
+            StartCoroutine(AlertOpenCoroutine());
+        }
     }
 
     private IEnumerator AlertOpenCoroutine()
@@ -102,23 +106,10 @@ public class MailManager : MonoBehaviour
 public enum MailType
 {
     Dummy,
+    Recruit,
     SeasonReport,
     DeveloperNotice,
     CommunityReaction,
     BalanceWarning,
 }
 
-[System.Serializable]
-public class MailData
-{
-    public int mailId;
-    public MailType mailType;
-
-    public string sender;
-    public string title;
-    public string description;
-
-    public int relatedSeasonId;
-
-    public bool isRead;
-}

@@ -35,6 +35,11 @@ public class UIManager : MonoBehaviour
     public GameObject goalAlert;
     public GameObject tooltipOverlay;
 
+    public GameObject Title;
+    public GameObject Prologue;
+    public GameObject LoadOnly;
+    public GameObject SettingsTitle;
+
     void Awake()
     {
         Instance = this;
@@ -45,9 +50,9 @@ public class UIManager : MonoBehaviour
         inspectorUI.Showcharacter(character);
         skillDescriptionUI.Initialize(character.OriginCharacter, roleSymbols[character.OriginCharacter.role]);
         previewUI.SetCharacter(character.OriginCharacter);
-        if(appWindow.TryGetValue(AppType.Stats, out var window))
+        if (appWindow.TryGetValue(AppType.Stats, out var window))
         {
-            if(!window.isActiveAndEnabled)
+            if (!window.isActiveAndEnabled)
             {
                 windowManager.OpenApplication(AppType.Stats);
             }
@@ -104,6 +109,9 @@ public class UIManager : MonoBehaviour
 
     public GameObject ShowTooltipOverlay(string name, string desc)
     {
+        if (!SettingsManager.Instance.Settings.ui.showTooltip)
+            return null;
+
         tooltipOverlay.SetActive(true);
 
         Tooltip descriptionUI = tooltipOverlay.GetComponent<Tooltip>();
@@ -122,6 +130,14 @@ public class UIManager : MonoBehaviour
     public void OnClickMailAlert()
     {
         windowManager.OpenApplication(AppType.Mail);
+    }
+
+    public void PrepareGame()
+    {
+        Title.SetActive(false);
+        Prologue.SetActive(false);
+        LoadOnly.SetActive(false);
+        SettingsTitle.SetActive(false);
     }
 
 }

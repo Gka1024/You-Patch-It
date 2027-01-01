@@ -8,6 +8,7 @@ public class SaveManager : MonoBehaviour
     public static SaveManager Instance { get; private set; }
 
     [SerializeField] private Transform saveItemContainer;
+    [SerializeField] private Transform saveItemContainerLoadOnly;
     [SerializeField] private SaveItemUI saveItemPrefab;
 
     [SerializeField] private Dictionary<string, GameSaveData> saveDatas = new();
@@ -60,7 +61,7 @@ public class SaveManager : MonoBehaviour
     {
         if (!saveDatas.TryGetValue(saveId, out GameSaveData data))
         {
-           return false;
+            return false;
         }
 
         return LoadGame(data);
@@ -77,6 +78,7 @@ public class SaveManager : MonoBehaviour
         RestoreSaveData(data);
 
         Debug.Log("게임 불러오기 완료.");
+        UIManager.Instance.PrepareGame();
         return true;
     }
 
@@ -131,12 +133,11 @@ public class SaveManager : MonoBehaviour
 
     private void CreateSaveItem(GameSaveData data, string saveId)
     {
-        SaveItemUI item = Instantiate(
-            saveItemPrefab,
-            saveItemContainer
-        );
+        SaveItemUI item = Instantiate(saveItemPrefab, saveItemContainer);
+        SaveItemUI itemLoadOnly = Instantiate(saveItemPrefab, saveItemContainerLoadOnly);
 
         item.Init(data, saveId);
+        itemLoadOnly.Init(data, saveId);
     }
 
     public void DeleteSave(string saveId)

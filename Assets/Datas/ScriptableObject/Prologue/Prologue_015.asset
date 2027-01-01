@@ -1,0 +1,16 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ccfe4cc887b592441bca229c86e06e41, type: 3}
+  m_Name: Prologue_015
+  m_EditorClassIdentifier: Assembly-CSharp::PrologueData
+  background: {fileID: -2659079062471809588, guid: f9ec6d915d9f3dd4ea922606aba2a649, type: 3}
+  description: "\"......\"\n\uBA74\uC811\uC740 \uC0DD\uAC01\uBCF4\uB2E4 \uC21C\uC870\uB86D\uAC8C \uB05D\uB0AC\uB2E4. \uB0B4\uAC00 \uD588\uB358 \uB9D0\uB4E4\uC774 \uC81C\uB300\uB85C \uC804\uB2EC\uB410\uB294\uC9C0\uB294 \uBAA8\uB974\uACA0\uC9C0\uB9CC, \uC801\uC5B4\uB3C4 \uD558\uACE0 \uC2F6\uC740 \uC774\uC57C\uAE30\uB294 \uC804\uBD80 \uD558\uACE0 \uB098\uC654\uB2E4."

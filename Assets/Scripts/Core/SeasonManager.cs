@@ -255,8 +255,11 @@ public class SeasonManager : MonoBehaviour
                 OnSeasonEnd?.Invoke();
                 GoalManager.Instance.ChangeGoals();
                 //UIManager.Instance.dashBoardUI.SetSeasonFinish(true);
-                UIManager.Instance.OpenSeasonReport();
-                UIManager.Instance.seasonReportUI.Initialize(CurrentSeason);
+                if (SettingsManager.Instance.Settings.ui.showSeasonReport)
+                {
+                    UIManager.Instance.OpenSeasonReport();
+                    UIManager.Instance.seasonReportUI.Initialize(CurrentSeason);
+                }
                 SaveOnSeasonEnd();
                 NextSeason();
                 break;

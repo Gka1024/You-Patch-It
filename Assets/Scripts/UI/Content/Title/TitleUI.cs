@@ -8,12 +8,16 @@ public class TitleUI : MonoBehaviour
     public Button SettingsButton;
     public Button QuitButton;
 
-    public GameObject InstructionObject;
-    public GameObject ResolutionSetting;
+    public GameObject LoadObject;
+    public GameObject SettingsObject;
+    public GameObject QuitObject;
 
     void Awake()
     {
         StartButton.onClick.AddListener(StartGame);
+        LoadButton.onClick.AddListener(ShowLoad);
+        SettingsButton.onClick.AddListener(ShowSettings);
+        QuitButton.onClick.AddListener(ShowQuit);
     }
 
     private void StartGame()
@@ -23,13 +27,18 @@ public class TitleUI : MonoBehaviour
         gameObject.SetActive(false);
     }
 
-    private void ShowInstruction()
+    private void ShowLoad()
     {
-        InstructionObject.SetActive(true);
+        LoadObject.SetActive(true);
     }
 
-    private void ShowResolutionSetting()
+    private void ShowSettings()
     {
-        ResolutionSetting.SetActive(true);
+        SettingsObject.SetActive(true);
+    }
+
+    private void ShowQuit()
+    {
+        QuitObject.SetActive(true);
     }
 }
